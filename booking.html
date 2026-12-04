@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ed">
+    <meta name="description" content="Request your photography session with Your Studio. Choose a service and preferred date, and tell us a little about your plans.">
+    <title>Book a Session — Your Photography Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"><script src="config.js"></script><script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement"><span>Now booking a limited number of 2026 celebrations</span><a href="portfolio.html">See the work <span aria-hidden="true">↗</span></a></div>
+    <header class="site-header" id="top"><a class="wordmark" href="index.html" aria-label="Your Studio home">your<span>studio</span><i>.</i></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><details class="nav-more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="testimonials.html">Kind words</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></div></details><a class="nav-inquire" href="booking.html" aria-current="page">Book a session <span aria-hidden="true">↗</span></a></nav></header>
+    <main id="main">
+      <section class="page-hero page-hero-booking"><div class="page-hero-content"><p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Tell us the little bit you know</p><h1>Let’s start with <em>hello.</em></h1><p>Share a few details and your preferred date. We’ll follow up personally to talk through availability and next steps.</p></div></section>
+      <section class="booking-layout section-pad">
+        <div class="booking-aside"><p class="eyebrow">A NOTE BEFORE YOU BEGIN</p><h2>No need to have<br>it all <em>figured out.</em></h2><p class="body-large">Dates are a preference, not a reservation. We’ll confirm availability and answer any questions before anything is booked.</p><div class="booking-aside-detail"><span>01 — Tell us about it</span><span>02 — We’ll reply within two working days</span><span>03 — We make a plan that feels like you</span></div><a class="text-link" href="services.html">Explore services & starting prices <span aria-hidden="true">↗</span></a></div>
+        <form class="inquiry-form booking-form" id="booking-form">
+          <div class="form-row"><label>Your name<input name="name" autocomplete="name" placeholder="How should we call you?" required></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="The best place to reach you" required></label></div>
+          <div class="form-row"><label>Phone number <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000"></label><label>Photography service<select name="session" id="booking-service" required><option value="" disabled selected>Choose your kind of story</option><option>Wedding photography</option><option>Portrait session</option><option>Fashion & editorial</option><option>Event photography</option><option>Nature & landscapes</option><option>Lifestyle photography</option><option>Commercial photography</option><option>Graduation portraits</option></select></label></div>
+          <div class="form-row"><label>Preferred date<input name="date" type="date" id="booking-date" required></label><label>Preferred time<select name="time" required><option value="" disabled selected>Choose a time</option><option>Morning (9 am–12 pm)</option><option>Afternoon (12–4 pm)</option><option>Golden hour (4–7 pm)</option><option>Evening (after 7 pm)</option><option>Flexible</option></select></label></div>
+          <label>Where will it take place? <span class="optional">(if you know)</span><input name="location" autocomplete="street-address" placeholder="City, venue, or somewhere still to be decided"></label>
+          <label>Tell us what you’re dreaming up<textarea name="message" rows="4" placeholder="The people, the place, the feeling. Whatever’s on your mind." required></textarea></label>
+          <div class="form-footer"><p>Sending a request doesn’t reserve a date. We’ll confirm by email once the studio responds.</p><button class="button button-dark" type="submit">Send booking request <span aria-hidden="true">↗</span></button></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="booking-reassurance"><p>YOUR STORY IS YOURS. YOUR INFORMATION STAYS PRIVATE.</p><a href="contact.html">Prefer a quick hello? Contact the studio <span aria-hidden="true">↗</span></a></section>
+    </main>
+    <footer class="site-footer"><a class="wordmark footer-wordmark" href="index.html">your<span>studio</span><i>.</i></a><p>Photographs with a point of view.<br>Made with love in New York & everywhere.</p><div class="footer-links"><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="account.html">Client portal</a><a href="contact.html">Contact</a><span>© YOUR STUDIO 2026</span></div></footer>
+  </body>
+</html>

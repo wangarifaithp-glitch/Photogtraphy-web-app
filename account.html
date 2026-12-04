@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ed">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Private client account for your photography sessions and delivered galleries.">
+    <title>Client Account — Your Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="account.css">
+    <script src="account.js" defer></script>
+  </head>
+  <body class="account-body">
+    <a class="skip-link" href="#client-main">Skip to account</a>
+    <header class="account-header">
+      <a class="account-wordmark" href="index.html">Your Studio<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="portfolio.html">The work</a>
+        <a href="booking.html">Make an inquiry</a>
+      </nav>
+    </header>
+
+    <main id="client-main" class="account-main">
+      <div class="account-intro">
+        <p class="eyebrow">A PRIVATE PLACE FOR YOUR STORY</p>
+        <h1>Your photographs,<br><em>all together.</em></h1>
+        <p>Keep up with your session, update your details, and return to the moments we made together.</p>
+      </div>
+
+      <section class="account-auth" id="account-auth" aria-label="Client account access">
+        <div class="account-auth-tabs" aria-label="Account options">
+          <button type="button" data-auth-view="login" aria-pressed="true">Sign in</button>
+          <button type="button" data-auth-view="register" aria-pressed="false">Create an account</button>
+          <button type="button" data-auth-view="forgot" aria-pressed="false">Reset password</button>
+        </div>
+
+        <form class="account-panel client-form" id="client-login-form" data-auth-panel="login">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Sign in <em>to your account.</em></h2>
+          <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button class="button button-dark" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          <p class="account-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="account-panel client-form" id="client-register-form" data-auth-panel="register" hidden>
+          <p class="eyebrow">A NOTE FROM THE STUDIO</p>
+          <h2>Make a little <em>room for your story.</em></h2>
+          <p class="account-form-intro">We’ll send a private verification link to your email. You’ll choose a password after verifying, so only you can connect to your booking history.</p>
+          <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Phone number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          <button class="button button-dark" type="submit">Send verification link <span aria-hidden="true">↗</span></button>
+          <p class="account-message" id="register-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="account-panel client-form" id="client-forgot-form" data-auth-panel="forgot" hidden>
+          <p class="eyebrow">A FRESH START</p>
+          <h2>Reset your <em>password.</em></h2>
+          <p class="account-form-intro">If an account matches your email, we’ll send a link to choose a new password.</p>
+          <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <button class="button button-dark" type="submit">Send reset link <span aria-hidden="true">↗</span></button>
+          <p class="account-message" id="forgot-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="account-panel client-form" id="client-verify-form" data-auth-panel="verify" hidden>
+          <p class="eyebrow">ONE LAST LITTLE STEP</p>
+          <h2>Choose your <em>password.</em></h2>
+          <p class="account-form-intro">Use at least 14 characters. Your verification link is valid for 24 hours.</p>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+          <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+          <button class="button button-dark" type="submit">Verify email & create account <span aria-hidden="true">↗</span></button>
+          <p class="account-message" id="verify-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="account-panel client-form" id="client-reset-form" data-auth-panel="reset" hidden>
+          <p class="eyebrow">A FRESH START</p>
+          <h2>Choose a new <em>password.</em></h2>
+          <p class="account-form-intro">Use at least 14 characters. This reset link is valid for 30 minutes.</p>
+          <label>New password<input name="password" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+          <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+          <button class="button button-dark" type="submit">Save new password <span aria-hidden="true">↗</span></button>
+          <p class="account-message" id="reset-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="client-dashboard" id="client-dashboard" hidden aria-labelledby="client-dashboard-title">
+        <div class="client-dashboard-head">
+          <div>
+            <p class="eyebrow">YOUR PRIVATE STUDIO SPACE</p>
+            <h2 id="client-dashboard-title" tabindex="-1">Welcome, <em id="client-name-heading">friend.</em></h2>
+          </div>
+          <button class="button button-outline" id="client-signout" type="button">Sign out</button>
+        </div>
+        <p class="account-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+        <section class="account-panel client-profile" aria-labelledby="profile-title">
+          <div class="client-section-heading">
+            <div><p class="eyebrow">THE DETAILS</p><h3 id="profile-title">Your <em>profile.</em></h3></div>
+          </div>
+          <form id="client-profile-form" class="client-form client-profile-form">
+            <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" readonly></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <button class="button button-dark" type="submit">Save details</button>
+            <p class="account-message" id="profile-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="client-section" aria-labelledby="confirmed-title">
+          <div class="client-section-heading">
+            <div><p class="eyebrow">ON THE CALENDAR</p><h3 id="confirmed-title">Confirmed <em>appointments.</em></h3></div>
+          </div>
+          <div class="client-booking-grid" id="confirmed-bookings"></div>
+          <p class="account-empty" id="confirmed-empty" hidden>No confirmed appointments just yet.</p>
+        </section>
+
+        <section class="client-section" aria-labelledby="history-title">
+          <div class="client-section-heading">
+            <div><p class="eyebrow">EVERY STEP OF THE WAY</p><h3 id="history-title">Booking <em>history.</em></h3></div>
+          </div>
+          <div class="client-booking-grid" id="booking-history"></div>
+          <p class="account-empty" id="history-empty" hidden>Your booking history will appear here.</p>
+        </section>
+
+        <section class="client-section" aria-labelledby="galleries-title">
+          <div class="client-section-heading">
+            <div><p class="eyebrow">MADE JUST FOR YOU</p><h3 id="galleries-title">Your private <em>galleries.</em></h3></div>
+          </div>
+          <div class="client-gallery-grid" id="client-galleries"></div>
+          <p class="account-empty" id="galleries-empty" hidden>Your delivered photographs will appear here.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="account-footer">
+      <a class="account-wordmark" href="index.html">Your Studio<span>.</span></a>
+      <p>Your story, held with care.</p>
+      <a href="contact.html">Need a hand? Contact the studio</a>
+    </footer>
+  </body>
+</html>

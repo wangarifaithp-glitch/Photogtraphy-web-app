@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#262722">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Secure photography studio administration dashboard.">
+    <title>Studio Admin — Your Photography Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#admin-main">Skip to dashboard</a>
+    <main id="admin-main">
+      <section class="login-view" id="login-view" aria-labelledby="login-title">
+        <a class="admin-wordmark" href="index.html">your<span>studio</span><i>.</i></a>
+        <div class="login-card">
+          <p class="eyebrow">PRIVATE STUDIO ACCESS</p>
+          <h1 id="login-title">Welcome <em>back.</em></h1>
+          <p class="login-intro">Sign in with your studio account to manage the work behind the scenes.</p>
+          <form id="login-form">
+            <label>Email address<input name="email" type="email" autocomplete="username" required autofocus></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="admin-button admin-button-dark" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+          </form>
+          <a class="back-to-site" href="index.html">← Back to the website</a>
+        </div>
+        <p class="login-security">Protected by your studio account and a private server session.</p>
+      </section>
+
+      <section class="admin-app" id="admin-app" hidden>
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <a class="admin-wordmark" href="index.html">your<span>studio</span><i>.</i></a>
+          <p class="sidebar-label">WORKSPACE</p>
+          <nav class="admin-nav" aria-label="Administrator navigation">
+            <button type="button" class="admin-nav-item is-active" data-page="overview"><span>◫</span>Overview</button>
+            <button type="button" class="admin-nav-item" data-page="bookings" data-permission="bookings:read"><span>▤</span>Bookings</button>
+            <button type="button" class="admin-nav-item" data-page="gallery" data-permission="gallery:manage"><span>▧</span>Gallery</button>
+            <button type="button" class="admin-nav-item" data-page="services" data-permission="services:read"><span>◈</span>Services</button>
+            <button type="button" class="admin-nav-item" data-page="clients" data-permission="clients:read"><span>♙</span>Clients</button>
+            <button type="button" class="admin-nav-item" data-page="messages" data-permission="bookings:read"><span>✉</span>Messages</button>
+            <button type="button" class="admin-nav-item" data-page="testimonials" data-permission="testimonials:moderate"><span>☆</span>Testimonials</button>
+            <button type="button" class="admin-nav-item" data-page="settings" data-permission="settings:manage"><span>⚙</span>Website settings</button>
+          </nav>
+          <div class="sidebar-bottom"><a href="index.html">View website <span aria-hidden="true">↗</span></a><p>PRIVATE STUDIO WORKSPACE</p></div>
+        </aside>
+
+        <div class="admin-workspace">
+          <header class="admin-topbar">
+            <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Open dashboard menu"><span></span><span></span></button>
+            <div class="topbar-crumb">Your Studio <span>/</span> <strong id="current-page-label">Overview</strong></div>
+            <div class="topbar-user"><span class="user-avatar" id="user-avatar">S</span><span class="user-details"><strong id="user-email">Studio account</strong><small id="user-role">Administrator</small></span><button class="signout-button" id="signout" type="button">Sign out ↗</button></div>
+          </header>
+
+          <div class="admin-content">
+            <section class="admin-page is-visible" id="page-overview" aria-labelledby="overview-title">
+              <div class="page-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h1 id="overview-title">Good morning,<br><em>here’s your studio.</em></h1></div><p class="today-label" id="today-label"></p></div>
+              <div class="stat-grid">
+                <article class="stat-card"><span class="stat-label">TOTAL BOOKINGS</span><strong id="stat-total">—</strong><span>All time</span></article>
+                <article class="stat-card stat-highlight"><span class="stat-label">PENDING</span><strong id="stat-pending">—</strong><span>Awaiting your reply</span></article>
+                <article class="stat-card"><span class="stat-label">CONFIRMED</span><strong id="stat-confirmed">—</strong><span>On the calendar</span></article>
+                <article class="stat-card"><span class="stat-label">COMPLETED</span><strong id="stat-completed">—</strong><span>Stories delivered</span></article>
+                <article class="stat-card"><span class="stat-label">CLIENTS</span><strong id="stat-clients">—</strong><span>People in your world</span></article>
+                <article class="stat-card stat-revenue"><span class="stat-label">BOOKED REVENUE</span><strong id="stat-revenue">—</strong><span>Confirmed & completed</span></article>
+              </div>
+              <div class="overview-grid">
+                <article class="panel revenue-panel"><div class="panel-heading"><div><p class="eyebrow">THE LAST SIX MONTHS</p><h2>Bookings & <em>revenue.</em></h2></div><span class="panel-unit">USD</span></div><div class="chart-wrap"><svg id="revenue-chart" viewBox="0 0 720 240" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Monthly booking and revenue chart</title><desc id="chart-description">A chart of recent monthly booking totals and revenue.</desc></svg></div><div class="chart-legend"><span><i class="legend-bookings"></i>Bookings</span><span><i class="legend-revenue"></i>Revenue</span></div></article>
+                <article class="panel quick-panel"><div class="panel-heading"><div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Needs a <em>little love.</em></h2></div></div><div class="quick-actions"><button type="button" data-go="bookings"><span class="quick-icon">↗</span><span><strong>Review inquiries</strong><small id="quick-pending">Check new requests</small></span></button><button type="button" data-go="gallery"><span class="quick-icon">＋</span><span><strong>Add photographs</strong><small>Update your portfolio</small></span></button><button type="button" data-go="testimonials"><span class="quick-icon">☆</span><span><strong>Review kind words</strong><small>Approve client reviews</small></span></button></div></article>
+              </div>
+              <article class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">FRESH FROM THE INBOX</p><h2>Recent <em>bookings.</em></h2></div><button class="subtle-button" type="button" data-go="bookings">All bookings ↗</button></div><div class="table-wrap"><table><thead><tr><th>CLIENT</th><th>SERVICE</th><th>PREFERRED DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="recent-bookings"></tbody></table><p class="empty-state" id="recent-empty" hidden>No booking requests yet. New requests will land here.</p></div></article>
+            </section>
+
+            <section class="admin-page" id="page-bookings" aria-labelledby="bookings-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">DATES, DETAILS, THE GOOD STUFF</p><h1 id="bookings-title">Bookings <em>& requests.</em></h1></div><button class="admin-button admin-button-outline" type="button" id="refresh-bookings">Refresh ↻</button></div>
+              <div class="toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="booking-search" type="search" placeholder="Search a name, email, or service" aria-label="Search bookings"></label><label class="filter-field"><span class="sr-only">Filter booking status</span><select id="booking-status-filter"><option value="">All statuses</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="rejected">Rejected</option></select></label></div>
+              <article class="panel data-panel"><div class="table-wrap"><table><thead><tr><th>CLIENT</th><th>SERVICE</th><th>DATE & TIME</th><th>INVESTMENT</th><th>STATUS</th><th></th></tr></thead><tbody id="bookings-table"></tbody></table><p class="empty-state" id="bookings-empty" hidden>No matching bookings to show.</p></div></article>
+            </section>
+
+            <section class="admin-page" id="page-gallery" aria-labelledby="gallery-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">EVERY STORY, BEAUTIFULLY KEPT</p><h1 id="gallery-title">The <em>gallery.</em></h1></div><span class="permission-note">Uploads stay on this server</span></div>
+              <div class="gallery-tools">
+                <form id="upload-form" class="panel upload-panel"><p class="eyebrow">ADD TO THE COLLECTION</p><h2>Upload <em>photographs.</em></h2><label class="upload-drop" for="photo-files"><span aria-hidden="true">＋</span><strong>Choose images from your device</strong><small>JPEG, PNG, or WebP · Up to 12 MB each · 10 at a time</small><input type="file" id="photo-files" name="photos" accept="image/jpeg,image/png,image/webp" multiple required></label><div class="upload-options"><label>Category<input name="category" required placeholder="Weddings, portraits, editorial…"></label><label>Album<select name="albumId" id="upload-album"><option value="">No album</option></select></label></div><label class="field-label">Description (applies to selected images)<input name="description" maxlength="300" placeholder="A short, thoughtful caption"></label><button class="admin-button admin-button-dark" type="submit">Upload selected images <span aria-hidden="true">↗</span></button><p class="form-message" id="upload-message" role="status" aria-live="polite"></p></form>
+                <article class="panel album-panel"><p class="eyebrow">KEEP THINGS TOGETHER</p><h2>Your <em>albums.</em></h2><form id="album-form" class="album-form"><label>New album<input id="album-name" name="name" required maxlength="120" placeholder="Name a new album"></label><label>Client access<select id="album-client" name="clientId"><option value="">Public portfolio album</option></select></label><label class="album-delivery-setting"><input id="album-delivered" name="delivered" type="checkbox"><span>Make available to the client now</span></label><button class="admin-button admin-button-outline" type="submit">Create album ＋</button></form><div class="album-list" id="album-list"></div></article>
+              </div>
+              <div class="gallery-toolbar"><div><p class="eyebrow">IN YOUR COLLECTION</p><h2>Photographs <em>& details.</em></h2></div><label class="filter-field"><span class="sr-only">Filter gallery by album</span><select id="gallery-album-filter"><option value="">All albums</option></select></label></div>
+              <div class="admin-photo-grid" id="admin-photo-grid"></div><p class="empty-state" id="gallery-empty" hidden>No photographs in this view. Upload a few to get started.</p>
+            </section>
+
+            <section class="admin-page" id="page-services" aria-labelledby="services-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">WHAT YOU MAKE POSSIBLE</p><h1 id="services-title">Services <em>& pricing.</em></h1></div><button class="admin-button admin-button-dark" id="add-service" type="button" data-permission="services:manage">Add a service ＋</button></div>
+              <p class="section-description">Update collections, starting prices, deliverables, and availability. Changes update your public services page.</p>
+              <div class="admin-service-list" id="admin-service-list"></div>
+            </section>
+
+            <section class="admin-page" id="page-clients" aria-labelledby="clients-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">PEOPLE YOU’VE MET ALONG THE WAY</p><h1 id="clients-title">Your <em>clients.</em></h1></div><span class="record-count" id="client-count"></span></div>
+              <div class="toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="client-search" type="search" placeholder="Search name, email, or phone" aria-label="Search clients"></label></div>
+              <article class="panel data-panel"><div class="table-wrap"><table><thead><tr><th>CLIENT</th><th>EMAIL & PHONE</th><th>BOOKINGS</th><th>FIRST CONTACT</th><th></th></tr></thead><tbody id="clients-table"></tbody></table><p class="empty-state" id="clients-empty" hidden>No clients found.</p></div></article>
+            </section>
+
+            <section class="admin-page" id="page-messages" aria-labelledby="messages-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">NOTES FROM YOUR INBOX</p><h1 id="messages-title">A little <em>hello.</em></h1></div><button class="admin-button admin-button-outline" type="button" id="refresh-messages">Refresh ↻</button></div>
+              <div class="message-list" id="message-list"></div><p class="empty-state" id="messages-empty" hidden>No contact messages yet.</p>
+            </section>
+
+            <section class="admin-page" id="page-testimonials" aria-labelledby="testimonials-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">KIND WORDS, KEPT WITH CARE</p><h1 id="testimonials-title">Client <em>stories.</em></h1></div><button class="admin-button admin-button-dark" id="add-testimonial" type="button">Add a testimonial ＋</button></div>
+              <div class="toolbar"><label class="filter-field"><span class="sr-only">Filter testimonial status</span><select id="testimonial-filter"><option value="">All testimonials</option><option value="pending">Needs review</option><option value="published">Published</option><option value="hidden">Hidden</option></select></label></div>
+              <div class="testimonial-list" id="admin-testimonial-list"></div><p class="empty-state" id="testimonials-empty" hidden>No testimonials in this view.</p>
+            </section>
+
+            <section class="admin-page" id="page-settings" aria-labelledby="settings-title" hidden>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">A FEW THINGS ABOUT YOUR STUDIO</p><h1 id="settings-title">Website <em>settings.</em></h1></div></div>
+              <form id="settings-form" class="panel settings-form"><div class="settings-section"><p class="eyebrow">BUSINESS DETAILS</p><div class="settings-grid"><label>Business name<input name="brandName" required maxlength="100"></label><label>Business email<input name="businessEmail" type="email" required></label><label>Phone<input name="businessPhone" type="tel"></label><label>Location<input name="businessLocation"></label><label>Instagram URL<input name="instagramUrl" type="url"></label><label>WhatsApp URL<input name="whatsappUrl" type="url"></label></div></div><div class="settings-section"><p class="eyebrow">HOMEPAGE</p><div class="settings-grid"><label class="field-span">Announcement bar<input name="announcement"></label><label class="field-span">Hero headline<input name="heroHeadline"></label><label class="field-span">Hero subheading<textarea name="heroSubheading" rows="3"></textarea></label></div></div><div class="settings-submit"><p class="form-message" id="settings-message" role="status" aria-live="polite"></p><button class="admin-button admin-button-dark" type="submit">Save website settings <span aria-hidden="true">↗</span></button></div></form>
+              <section class="panel integration-settings" aria-labelledby="integrations-title">
+                <div class="integration-heading"><div><p class="eyebrow">CONNECT WHEN YOU’RE READY</p><h2 id="integrations-title">Integrations <em>&amp; delivery.</em></h2></div><button class="admin-button admin-button-outline" type="button" id="refresh-integrations">Refresh status ↻</button></div>
+                <p class="integration-notice">Set the listed variables in your server environment or deployment secret manager, then restart. This panel is status-only; secrets are never shown or stored here. Payment modes are explicit: <strong>sandbox</strong> is a provider test environment and <strong>live</strong> is real money. Payment actions remain blocked until provider requests and signed confirmation checks are implemented; no payment success is simulated.</p>
+                <div class="integration-grid" id="integration-status-grid" aria-live="polite"><p class="empty-state">Loading integration status…</p></div>
+                <div class="integration-transactions">
+                  <div><p class="eyebrow">PAYMENT RECORDS</p><h3>Transaction <em>history.</em></h3><p class="integration-notice">Only provider-verified transactions belong here. No sample or simulated payments are created.</p></div>
+                  <div class="table-wrap"><table><thead><tr><th>PROVIDER</th><th>MODE</th><th>REFERENCE</th><th>AMOUNT</th><th>STATUS</th><th>UPDATED</th></tr></thead><tbody id="payment-transactions"></tbody></table><p class="empty-state" id="payments-empty" hidden>No verified provider transactions have been recorded.</p></div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div>
+      </section>
+      <dialog class="record-dialog" id="record-dialog" aria-labelledby="record-title"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="record-dialog-content"></div></dialog>
+      <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
