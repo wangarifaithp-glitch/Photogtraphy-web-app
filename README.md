@@ -20,6 +20,12 @@ When this project is open in VS Code, the automatic publishing task watches for 
 
 Automatic publishing sends saved changes to GitHub without review. Stop the **Auto-publish changes** task from VS Code's task controls to pause it, or run `npm run auto-publish` to start it manually.
 
+## Deploying on Render
+
+The `render.yaml` Blueprint creates a paid Node web service in Frankfurt with a 1 GB persistent disk for SQLite and uploaded photographs. In the Render Dashboard, create a new Blueprint from this repository and provide `ADMIN_USERS_JSON`, `RESEND_API_KEY`, and `AUTH_EMAIL_FROM` when prompted. Use a unique admin password of at least 14 characters and a verified Resend sender address. Render generates `SESSION_SECRET`; the app uses Render's HTTPS service URL for verification and reset links. Do not put secret values in Git or chat.
+
+Production intentionally refuses to start without configured Resend email delivery, which is required for account verification and password recovery.
+
 ## Client accounts
 
 Clients can register from the **Client portal** link in the site footer. Registration verifies ownership of the email address before the client chooses a password or can see bookings. Verified clients can sign in, update their name and phone number, review booking statuses and confirmed appointments, and open delivered private galleries.
