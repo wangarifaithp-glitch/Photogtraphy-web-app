@@ -14,6 +14,12 @@ Put the generated random value in `SESSION_SECRET`. Set each account password to
 
 Open `http://127.0.0.1:3000/admin.html` and sign in with an account from `ADMIN_USERS_JSON`. Use the `admin` role for full access or `editor` for the limited role. Account roles and passwords are provisioned from the server environment; they are not editable in the browser.
 
+## Automatic GitHub publishing
+
+When this project is open in VS Code, the automatic publishing task watches for file changes. After a file has been quiet for two seconds, it commits that file and pushes the commit to `origin` on the current branch. GitHub authentication must already be configured for Git. The task only stages paths that changed while it was running; it does not include unrelated pre-existing changes. `.env` and `data/` remain ignored by Git.
+
+Automatic publishing sends saved changes to GitHub without review. Stop the **Auto-publish changes** task from VS Code's task controls to pause it, or run `npm run auto-publish` to start it manually.
+
 ## Client accounts
 
 Clients can register from the **Client portal** link in the site footer. Registration verifies ownership of the email address before the client chooses a password or can see bookings. Verified clients can sign in, update their name and phone number, review booking statuses and confirmed appointments, and open delivered private galleries.

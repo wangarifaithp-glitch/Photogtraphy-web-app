@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --env-file-if-exists=.env --watch server.js",
+    "auto-publish": "node scripts/auto-publish.js",
     "test": "node --test"
   }
 }
