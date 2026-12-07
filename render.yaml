@@ -1,23 +1,17 @@
 services:
   - type: web
-    name: photography-studio-site
+    name: Photogtraphy-web-app
     runtime: node
-    region: frankfurt
-    plan: 0.5c-512mb
+    region: ohio
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /
-    disk:
-      name: photography-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: HOST
         value: 0.0.0.0
-      - key: DATA_DIR
-        value: /var/data
       - key: SESSION_SECRET
         generateValue: true
       - key: ADMIN_USERS_JSON

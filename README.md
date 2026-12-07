@@ -22,9 +22,9 @@ Automatic publishing sends saved changes to GitHub without review. Stop the **Au
 
 ## Deploying on Render
 
-The `render.yaml` Blueprint creates a paid Node web service in Frankfurt with a 1 GB persistent disk for SQLite and uploaded photographs. In the Render Dashboard, create a new Blueprint from this repository and provide `ADMIN_USERS_JSON`, `RESEND_API_KEY`, and `AUTH_EMAIL_FROM` when prompted. Use a unique admin password of at least 14 characters and a verified Resend sender address. Render generates `SESSION_SECRET`; the app uses Render's HTTPS service URL for verification and reset links. Do not put secret values in Git or chat.
+The `render.yaml` Blueprint targets the existing `Photogtraphy-web-app` Node service in Ohio on Render's free plan. Configure `ADMIN_USERS_JSON`, `RESEND_API_KEY`, and `AUTH_EMAIL_FROM` in the Render Dashboard. Use a unique admin password of at least 14 characters and a verified Resend sender address. Render generates `SESSION_SECRET`; the app uses Render's HTTPS service URL for verification and reset links. Do not put secret values in Git or chat.
 
-Production intentionally refuses to start without configured Resend email delivery, which is required for account verification and password recovery.
+Production intentionally refuses to start without configured Resend email delivery, which is required for account verification and password recovery. The free plan has ephemeral storage and no persistent disks, so SQLite bookings and uploaded photographs may be lost after a restart or redeploy; use this deployment only as a demo.
 
 ## Client accounts
 
