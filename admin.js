@@ -569,7 +569,7 @@ function renderPhotos(rows) {
   const albumFilter = $("#gallery-album-filter").value;
   const filtered = albumFilter ? rows.filter((photo) => photo.album_id === albumFilter) : rows;
   $("#gallery-empty").hidden = filtered.length > 0;
-  const categories = ["Weddings", "Portraits", "Fashion", "Events", "Nature", "Lifestyle", "Commercial", "Graduation"];
+  const categories = ["Weddings", "Birthday Shoots", "Corporate Photography", "Graduation", "Personal Photography"];
   filtered.forEach((photo) => {
     const card = make("article", "admin-photo-card");
     const image = document.createElement("img");
@@ -578,7 +578,8 @@ function renderPhotos(rows) {
     image.loading = "lazy";
     const meta = make("div", "admin-photo-meta");
     meta.append(make("strong", "", photo.description || "Untitled photograph"), make("small", "", photo.category));
-    const category = selectField("category", photo.category, categories.map((item) => [item, item]));
+    const photoCategories = [...new Set([...categories, photo.category])];
+    const category = selectField("category", photo.category, photoCategories.map((item) => [item, item]));
     category.addEventListener("change", async () => {
       try {
         await api(`/api/photos/${photo.id}`, { method: "PATCH", body: { category: category.value } });
@@ -892,7 +893,10 @@ $("#refresh-integrations").addEventListener("click", async (event) => {
 async function loadSettings() {
   const settings = await api("/api/settings");
   const form = $("#settings-form");
-  Object.entries(settings).forEach(([key, value]) => {
+  const brandName = settings.brandName === "Your Studio"
+    ? (window.STUDIO_CONFIG?.brandName || settings.brandName)
+    : settings.brandName;
+  Object.entries({ ...settings, brandName }).forEach(([key, value]) => {
     if (form.elements.namedItem(key)) form.elements.namedItem(key).value = value;
   });
   setMessage($("#settings-message"), "");

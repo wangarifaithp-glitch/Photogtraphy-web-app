@@ -23,10 +23,13 @@ function setMessage(element, message, isError = false) {
 async function applyAccountBrand() {
   try {
     const settings = await api("/api/public/settings");
+    const brandName = settings.brandName === "Your Studio"
+      ? (window.STUDIO_CONFIG?.brandName || settings.brandName)
+      : settings.brandName;
     document.querySelectorAll(".account-wordmark").forEach((wordmark) => {
-      wordmark.replaceChildren(document.createTextNode(settings.brandName), make("span", "", "."));
+      wordmark.textContent = brandName;
     });
-    document.title = `Client Account — ${settings.brandName}`;
+    document.title = `Client Account — ${brandName}`;
   } catch (error) {
     console.error("Could not load the studio name for the client portal.", error);
   }

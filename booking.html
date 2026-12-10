@@ -1,33 +1,134 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ed">
-    <meta name="description" content="Request your photography session with Your Studio. Choose a service and preferred date, and tell us a little about your plans.">
-    <title>Book a Session — Your Photography Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#EFF5F8">
+    <meta name="description" content="Request availability and a quotation for photography, film and visual storytelling by UNDERSCORE CREATIVE LTD in Nairobi, Kenya.">
+    <title>Project Enquiry — UNDERSCORE CREATIVE LTD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css"><script src="config.js"></script><script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="announcement"><span>Now booking a limited number of 2026 celebrations</span><a href="portfolio.html">See the work <span aria-hidden="true">↗</span></a></div>
-    <header class="site-header" id="top"><a class="wordmark" href="index.html" aria-label="Your Studio home">your<span>studio</span><i>.</i></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><details class="nav-more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="testimonials.html">Kind words</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></div></details><a class="nav-inquire" href="booking.html" aria-current="page">Book a session <span aria-hidden="true">↗</span></a></nav></header>
-    <main id="main">
-      <section class="page-hero page-hero-booking"><div class="page-hero-content"><p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Tell us the little bit you know</p><h1>Let’s start with <em>hello.</em></h1><p>Share a few details and your preferred date. We’ll follow up personally to talk through availability and next steps.</p></div></section>
-      <section class="booking-layout section-pad">
-        <div class="booking-aside"><p class="eyebrow">A NOTE BEFORE YOU BEGIN</p><h2>No need to have<br>it all <em>figured out.</em></h2><p class="body-large">Dates are a preference, not a reservation. We’ll confirm availability and answer any questions before anything is booked.</p><div class="booking-aside-detail"><span>01 — Tell us about it</span><span>02 — We’ll reply within two working days</span><span>03 — We make a plan that feels like you</span></div><a class="text-link" href="services.html">Explore services & starting prices <span aria-hidden="true">↗</span></a></div>
-        <form class="inquiry-form booking-form" id="booking-form">
-          <div class="form-row"><label>Your name<input name="name" autocomplete="name" placeholder="How should we call you?" required></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="The best place to reach you" required></label></div>
-          <div class="form-row"><label>Phone number <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000"></label><label>Photography service<select name="session" id="booking-service" required><option value="" disabled selected>Choose your kind of story</option><option>Wedding photography</option><option>Portrait session</option><option>Fashion & editorial</option><option>Event photography</option><option>Nature & landscapes</option><option>Lifestyle photography</option><option>Commercial photography</option><option>Graduation portraits</option></select></label></div>
-          <div class="form-row"><label>Preferred date<input name="date" type="date" id="booking-date" required></label><label>Preferred time<select name="time" required><option value="" disabled selected>Choose a time</option><option>Morning (9 am–12 pm)</option><option>Afternoon (12–4 pm)</option><option>Golden hour (4–7 pm)</option><option>Evening (after 7 pm)</option><option>Flexible</option></select></label></div>
-          <label>Where will it take place? <span class="optional">(if you know)</span><input name="location" autocomplete="street-address" placeholder="City, venue, or somewhere still to be decided"></label>
-          <label>Tell us what you’re dreaming up<textarea name="message" rows="4" placeholder="The people, the place, the feeling. Whatever’s on your mind." required></textarea></label>
-          <div class="form-footer"><p>Sending a request doesn’t reserve a date. We’ll confirm by email once the studio responds.</p><button class="button button-dark" type="submit">Send booking request <span aria-hidden="true">↗</span></button></div>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    <header class="site-header home-header" id="top">
+      <a class="home-brand" href="index.html" aria-label="UNDERSCORE CREATIVE LTD home">
+        <span class="home-brand-name">UNDERSCORE</span><span class="home-brand-subtitle">CREATIVE LTD</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="primary-nav home-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="approach.html">Our Approach</a><a href="contact.html">Contact</a><a class="nav-inquire home-nav-cta" href="booking.html" aria-current="page">Enquire now <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="capability-page">
+      <section class="capability-hero enquiry-hero" aria-labelledby="enquiry-title">
+        <div class="capability-container capability-hero-grid">
+          <div>
+            <p class="eyebrow">PROJECT ENQUIRY · UNDERSCORE CREATIVE LTD</p>
+            <h1 id="enquiry-title">Request availability <em>&amp; a quotation.</em></h1>
+          </div>
+          <div class="capability-hero-copy">
+            <p>Tell us what you are planning. This form is a request to discuss availability and scope, not a confirmed booking.</p>
+            <a class="home-text-link" href="approach.html">How we work <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="capability-container capability-hero-foot"><span>NAIROBI, KENYA · PROJECTS NEAR &amp; FAR</span><span>START A CONVERSATION</span></div>
+      </section>
+
+      <section class="project-enquiry-layout capability-container" aria-label="Project enquiry form">
+        <aside class="project-enquiry-aside">
+          <p class="eyebrow">A CLEAR START</p>
+          <h2>Share the details<br><em>you already know.</em></h2>
+          <p>We’ll review your request and follow up to discuss availability, project scope, pricing, schedule and service terms.</p>
+          <div class="enquiry-aside-details">
+            <span><strong>01</strong> Tell us about the assignment</span>
+            <span><strong>02</strong> We review scope and availability</span>
+            <span><strong>03</strong> Terms and booking are agreed separately</span>
+          </div>
+          <address>
+            <span>CONTACT</span>
+            <a href="mailto:Underscorephotos@gmail.com" data-contact-email>Underscorephotos@gmail.com</a>
+            <a href="tel:+254774512227">+254 774 512 227</a>
+            <span>Nairobi, Kenya</span>
+          </address>
+        </aside>
+
+        <form class="inquiry-form project-enquiry-form" id="booking-form" data-inquiry-type="contact" data-submission-mode="project-enquiry">
+          <div class="form-row">
+            <label for="enquiry-name">Full name
+              <input id="enquiry-name" name="name" autocomplete="name" placeholder="Your full name" required>
+            </label>
+            <label for="enquiry-organization">Organization or company <span class="optional">(optional)</span>
+              <input id="enquiry-organization" name="organization" autocomplete="organization" placeholder="Organization name">
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="enquiry-email">Email address
+              <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label for="enquiry-phone">Phone number
+              <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+254 7XX XXX XXX" aria-describedby="phone-hint" required>
+              <span class="field-hint" id="phone-hint">Include your country code, for example +254.</span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="booking-service">Service required
+              <select name="session" id="booking-service" data-static-options required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Wedding Photography</option>
+                <option>Birthday Photography</option>
+                <option>Corporate &amp; Event Photography</option>
+                <option>Graduation Photography</option>
+                <option>Personal Photography</option>
+                <option>Professional Portraits</option>
+                <option>Organizational Storytelling</option>
+                <option>Film &amp; Video</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label for="booking-date">Preferred date
+              <input name="date" type="date" id="booking-date" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="enquiry-location">Event or shoot location
+              <input id="enquiry-location" name="location" autocomplete="street-address" placeholder="City, venue or location" required>
+            </label>
+            <label for="preferred-contact">Preferred contact method
+              <select id="preferred-contact" name="preferredContact" required>
+                <option value="" disabled selected>Choose how we should reach you</option>
+                <option>Email</option>
+                <option>Phone call</option>
+                <option>Text message</option>
+              </select>
+            </label>
+          </div>
+          <label for="project-description">Project description
+            <textarea id="project-description" name="message" rows="5" placeholder="What are you planning, who is it for, and what should the images or film help communicate?" minlength="20" required></textarea>
+          </label>
+          <label for="additional-requirements">Additional requirements <span class="optional">(optional)</span>
+            <textarea id="additional-requirements" name="additionalRequirements" rows="3" placeholder="Share any specific deliverables, access needs or other details to consider."></textarea>
+          </label>
+          <p class="privacy-note">We use your details to review and respond to this enquiry. Please do not include sensitive personal information. Questions? Email <a href="mailto:Underscorephotos@gmail.com" data-contact-email>Underscorephotos@gmail.com</a>.</p>
+          <div class="form-footer">
+            <p>This is a request for availability and a quotation. Scope, pricing, schedule, service agreement and booking are confirmed separately.</p>
+            <button class="button button-dark" type="submit"><span data-submit-label>Send project enquiry</span> <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-status project-enquiry-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
-      <section class="booking-reassurance"><p>YOUR STORY IS YOURS. YOUR INFORMATION STAYS PRIVATE.</p><a href="contact.html">Prefer a quick hello? Contact the studio <span aria-hidden="true">↗</span></a></section>
     </main>
-    <footer class="site-footer"><a class="wordmark footer-wordmark" href="index.html">your<span>studio</span><i>.</i></a><p>Photographs with a point of view.<br>Made with love in New York & everywhere.</p><div class="footer-links"><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="account.html">Client portal</a><a href="contact.html">Contact</a><span>© YOUR STUDIO 2026</span></div></footer>
+    <footer class="home-footer">
+      <div class="home-footer-top">
+        <div class="home-footer-brand"><a class="home-brand" href="index.html"><span class="home-brand-name">UNDERSCORE</span><span class="home-brand-subtitle">CREATIVE LTD</span></a><p>Visual stories for organizations, brands and people.</p></div>
+        <nav class="home-footer-nav" aria-label="Footer navigation"><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="approach.html">Our Approach</a><a href="contact.html">Contact</a></nav>
+        <div class="home-footer-contact"><a href="mailto:Underscorephotos@gmail.com" data-contact-email>Underscorephotos@gmail.com</a><a href="tel:+254774512227">+254 774 512 227</a><span>Nairobi, Kenya</span><a id="pic-time-link" href="https://creativeunderscore.pic-time.com/client" target="_blank" rel="noopener noreferrer">Pic-Time client galleries ↗</a></div>
+      </div>
+      <div class="home-footer-bottom"><a href="https://www.underscoremngcreatives.co.ke/" target="_blank" rel="noopener noreferrer">Existing company website <span aria-hidden="true">↗</span></a><span>© <span id="copyright-year">2026</span> UNDERSCORE CREATIVE LTD</span></div>
+    </footer>
   </body>
 </html>

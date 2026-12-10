@@ -1,5 +1,22 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
+const picTimeLinks = [...document.querySelectorAll("#pic-time-link, .pic-time-link")];
+const copyrightYear = document.querySelector("#copyright-year");
+
+if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
+
+if (picTimeLinks.length && window.STUDIO_CONFIG?.picTimeGalleryUrl) {
+  try {
+    const galleryUrl = new URL(window.STUDIO_CONFIG.picTimeGalleryUrl);
+    if (galleryUrl.protocol !== "https:") throw new Error("The Pic-Time gallery URL must use HTTPS.");
+    picTimeLinks.forEach((link) => {
+      link.href = galleryUrl.href;
+      link.hidden = false;
+    });
+  } catch (error) {
+    console.error("Could not configure the Pic-Time gallery link.", error);
+  }
+}
 
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener("click", () => {
@@ -35,6 +52,7 @@ filterButtons.forEach((button) => {
 const imageDialog = document.querySelector("#image-dialog");
 const dialogImage = imageDialog?.querySelector("img");
 const dialogCaption = imageDialog?.querySelector("p");
+const dialogCounter = imageDialog?.querySelector(".image-counter");
 let activeImageIndex = 0;
 const visibleCards = () => galleryCards.filter((card) => !card.hidden);
 function showGalleryImage(index) {
@@ -45,11 +63,17 @@ function showGalleryImage(index) {
   dialogImage.src = card.dataset.full || card.querySelector("img").src;
   dialogImage.alt = card.querySelector("img").alt;
   dialogCaption.textContent = card.dataset.title;
+  if (dialogCounter) dialogCounter.textContent = `${activeImageIndex + 1} of ${cards.length}`;
 }
 function openDialog(dialog) {
   if (!dialog || dialog.open) return;
   dialog.showModal();
   document.body.classList.add("dialog-open");
+}
+function closeDialog(dialog) {
+  if (!dialog?.open) return;
+  dialog.close();
+  if (dialog === imageDialog) document.body.classList.remove("dialog-open");
 }
 function bindGalleryCard(card) {
   card.addEventListener("click", () => {
@@ -61,7 +85,7 @@ function bindGalleryCard(card) {
 galleryCards.forEach(bindGalleryCard);
 imageDialog?.querySelector(".image-prev")?.addEventListener("click", () => showGalleryImage(activeImageIndex - 1));
 imageDialog?.querySelector(".image-next")?.addEventListener("click", () => showGalleryImage(activeImageIndex + 1));
-imageDialog?.querySelector(".dialog-close")?.addEventListener("click", () => imageDialog.close());
+imageDialog?.querySelector(".dialog-close")?.addEventListener("click", () => closeDialog(imageDialog));
 imageDialog?.querySelector(".fullscreen-button")?.addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -72,50 +96,121 @@ imageDialog?.querySelector(".fullscreen-button")?.addEventListener("click", asyn
     if (status) status.textContent = "Fullscreen is not available in this browser.";
   }
 });
+let touchStartX = null;
+imageDialog?.addEventListener("touchstart", (event) => {
+  if (event.target === dialogImage && event.touches.length === 1) touchStartX = event.touches[0].clientX;
+}, { passive: true });
+imageDialog?.addEventListener("touchend", (event) => {
+  if (touchStartX === null || !event.changedTouches.length) return;
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(distance) < 48) return;
+  showGalleryImage(activeImageIndex + (distance < 0 ? 1 : -1));
+}, { passive: true });
 
 function categoryKey(category) {
-  const key = String(category).toLowerCase();
+  const key = String(category || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
   if (key.includes("wedding")) return "weddings";
-  if (key.includes("portrait")) return "portraits";
-  if (key.includes("fashion") || key.includes("editorial")) return "fashion";
-  if (key.includes("event")) return "events";
-  if (key.includes("nature") || key.includes("landscape")) return "nature";
-  if (key.includes("lifestyle") || key.includes("family")) return "lifestyle";
-  if (key.includes("commercial") || key.includes("brand")) return "commercial";
+  if (key.includes("birthday")) return "birthdays";
   if (key.includes("graduat")) return "graduation";
-  return key.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (key.includes("personal") || key.includes("portrait") || key.includes("family") || key.includes("lifestyle")) return "personal";
+  if (key.includes("corporat") || key.includes("commercial") || key.includes("business") || key.includes("organization") || key.includes("organisation") || key.includes("event")) return "corporate";
+  return "";
 }
-function makeManagedPhotoCard(photo, featuredOnly) {
+const portfolioCategories = [
+  { slug: "weddings", title: "Weddings", description: "Honest, attentive coverage of the people and moments that make the day yours." },
+  { slug: "birthdays", title: "Birthday Shoots", description: "Personal, joyful images that hold on to the energy of a special gathering." },
+  { slug: "corporate", title: "Corporate Photography", description: "People, places and ideas presented with clarity and a professional eye." },
+  { slug: "graduation", title: "Graduation", description: "Warm portraits to celebrate the work, the people and what comes next." },
+  { slug: "personal", title: "Personal Photography", description: "Relaxed, thoughtful portraits that feel like the person in front of the lens." }
+];
+const portfolioLanding = document.querySelector("[data-portfolio-landing]");
+const portfolioGalleryView = document.querySelector("[data-portfolio-gallery]");
+const portfolioGrid = document.querySelector("#portfolio-gallery-grid");
+const portfolioStatus = document.querySelector("#gallery-status");
+const portfolioEmptyState = document.querySelector("#gallery-empty");
+const portfolioLandingStatus = document.querySelector("#portfolio-landing-status");
+const requestedCategory = new URLSearchParams(window.location.search).get("category");
+const activePortfolioCategory = portfolioCategories.find((category) => category.slug === requestedCategory);
+
+if (portfolioLanding && portfolioGalleryView) {
+  if (activePortfolioCategory) {
+    portfolioLanding.hidden = true;
+    portfolioGalleryView.hidden = false;
+    document.querySelector("#gallery-title").textContent = activePortfolioCategory.title;
+    document.querySelector("#gallery-description").textContent = activePortfolioCategory.description;
+    document.title = `${activePortfolioCategory.title} Gallery — UNDERSCORE CREATIVE LTD`;
+  } else {
+    portfolioLanding.hidden = false;
+    portfolioGalleryView.hidden = true;
+    if (requestedCategory && portfolioLandingStatus) portfolioLandingStatus.textContent = "That gallery category isn’t available.";
+  }
+}
+
+function portfolioPhotosFor(photos, category) {
+  return photos.filter((photo) => categoryKey(photo.category) === category.slug);
+}
+function updatePortfolioCategoryCards(photos) {
+  portfolioCategories.forEach((category) => {
+    const categoryCard = document.querySelector(`[data-category-card="${category.slug}"]`);
+    if (!categoryCard) return;
+    const categoryPhotos = portfolioPhotosFor(photos, category);
+    const count = categoryCard.querySelector("[data-photo-count]");
+    if (count) {
+      count.textContent = categoryPhotos.length
+        ? `${categoryPhotos.length} photograph${categoryPhotos.length === 1 ? "" : "s"}`
+        : "No published photographs yet";
+    }
+    const cover = categoryCard.querySelector("[data-cover-image]");
+    const placeholderBadge = categoryCard.querySelector("[data-cover-badge]");
+    if (categoryPhotos.length && cover) {
+      cover.src = categoryPhotos[0].url;
+      cover.alt = categoryPhotos[0].alt || `${category.title} cover photograph`;
+      if (placeholderBadge) placeholderBadge.hidden = true;
+    }
+  });
+}
+function makeManagedPhotoCard(photo, category, index, total) {
   const card = document.createElement("button");
-  card.className = `gallery-card${featuredOnly ? " is-featured" : ""}`;
+  card.className = "gallery-card gallery-photo-card";
   card.type = "button";
-  card.dataset.category = categoryKey(photo.category);
+  const title = String(photo.title || photo.alt || `${category.title} photograph ${index + 1}`);
+  const alt = String(photo.alt || `${category.title} photograph ${index + 1}`);
+  card.dataset.category = category.slug;
   card.dataset.full = photo.url;
-  card.dataset.title = photo.title;
-  card.setAttribute("aria-label", `View ${photo.title}, ${photo.category} photography`);
+  card.dataset.title = title;
+  card.setAttribute("aria-label", `View ${title}, image ${index + 1} of ${total} in ${category.title}`);
   const image = document.createElement("img");
   image.src = photo.url;
-  image.alt = photo.alt;
+  image.alt = alt;
   image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    card.classList.add("photo-unavailable");
+    image.hidden = true;
+  }, { once: true });
   const overlay = document.createElement("span");
   overlay.className = "card-overlay";
-  const category = document.createElement("span");
-  category.textContent = `${featuredOnly ? "FEATURED / " : ""}${photo.category.toUpperCase()}`;
-  const title = document.createElement("span");
-  title.className = "card-title";
-  title.textContent = photo.title;
+  const categoryLabel = document.createElement("span");
+  categoryLabel.textContent = category.title.toUpperCase();
+  const cardTitle = document.createElement("span");
+  cardTitle.className = "card-title";
+  cardTitle.textContent = title;
   const open = document.createElement("span");
   open.className = "card-open";
   open.setAttribute("aria-hidden", "true");
   open.textContent = "↗";
-  overlay.append(category, title, open);
-  card.append(image, overlay);
+  const unavailable = document.createElement("span");
+  unavailable.className = "photo-unavailable-label";
+  unavailable.textContent = "Photograph temporarily unavailable";
+  unavailable.hidden = true;
+  overlay.append(categoryLabel, cardTitle, open);
+  card.append(image, unavailable, overlay);
   bindGalleryCard(card);
   galleryCards.push(card);
   return card;
 }
 async function loadManagedPhotos() {
-  const portfolioGrid = document.querySelector(".page-portfolio .gallery-grid");
   const homeGrid = document.querySelector("#work .gallery-grid");
   if ((!portfolioGrid && !homeGrid) || window.location.protocol === "file:") return;
   try {
@@ -123,12 +218,24 @@ async function loadManagedPhotos() {
     if (!response.ok) throw new Error(`Portfolio photographs could not be loaded (${response.status}).`);
     const photos = await response.json();
     if (!Array.isArray(photos)) throw new TypeError("The photograph response is not a list.");
-    photos.forEach((photo) => {
-      if (portfolioGrid) portfolioGrid.append(makeManagedPhotoCard(photo, photo.featured));
-      if (homeGrid && photo.featured) homeGrid.prepend(makeManagedPhotoCard(photo, true));
+    updatePortfolioCategoryCards(photos);
+    if (portfolioLandingStatus) portfolioLandingStatus.textContent = "";
+    if (activePortfolioCategory && portfolioGrid) {
+      const categoryPhotos = portfolioPhotosFor(photos, activePortfolioCategory);
+      categoryPhotos.forEach((photo, index) => portfolioGrid.append(makeManagedPhotoCard(photo, activePortfolioCategory, index, categoryPhotos.length)));
+      if (portfolioStatus) portfolioStatus.textContent = `${categoryPhotos.length} published photograph${categoryPhotos.length === 1 ? "" : "s"}.`;
+      if (portfolioEmptyState) portfolioEmptyState.hidden = categoryPhotos.length > 0;
+    }
+    if (homeGrid) photos.filter((photo) => photo.featured).forEach((photo) => {
+      const photoCategory = portfolioCategories.find((category) => category.slug === categoryKey(photo.category));
+      if (photoCategory) homeGrid.prepend(makeManagedPhotoCard(photo, photoCategory, 0, 1));
     });
   } catch (error) {
     console.error("Could not load studio gallery photographs.", error);
+    document.querySelectorAll("[data-photo-count]").forEach((count) => { count.textContent = "Photograph count unavailable"; });
+    if (portfolioStatus) portfolioStatus.textContent = "Gallery photographs could not be loaded. Please try again later.";
+    if (portfolioLandingStatus) portfolioLandingStatus.textContent = "Published gallery counts could not be loaded. Please try again later.";
+    if (portfolioEmptyState) portfolioEmptyState.hidden = true;
   }
 }
 loadManagedPhotos();
@@ -138,68 +245,9 @@ document.querySelectorAll("dialog").forEach((dialog) => {
     if (!imageDialog?.open) document.body.classList.remove("dialog-open");
   });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeDialog(dialog);
   });
 });
-
-const defaultPackages = [
-  { id: "wedding", title: "The Wedding Story", price: 4800, description: "For the whole-hearted, happy-tears, dance-until-late kind of day.", deliverables: ["Up to 8 hours of coverage", "Two photographers", "600+ hand-edited images", "Private online gallery", "Planning & timeline call"], featured: true },
-  { id: "portrait", title: "The Portrait Session", price: 650, description: "A relaxed hour for the people, the place, and the season you’re in.", deliverables: ["Up to 90 minutes together", "Location & outfit guidance", "60+ hand-edited images", "Private online gallery", "Personal print shop"], featured: false },
-  { id: "commercial", title: "The Creative Commission", price: 1800, description: "Considered images for small businesses, thoughtful brands, and good ideas.", deliverables: ["Half-day creative direction", "Pre-session planning call", "Brand-ready edited images", "Commercial usage license", "Private online gallery"], featured: false }
-];
-function renderPackages(packages = defaultPackages) {
-  const grid = document.querySelector("#package-grid");
-  if (!grid) return;
-  grid.replaceChildren();
-  packages.forEach((item) => {
-    const titleText = item.title || item.name;
-    const card = document.createElement("article");
-    card.className = `package-card${item.featured ? " is-featured" : ""}`;
-    const eyebrow = document.createElement("p");
-    eyebrow.className = "eyebrow";
-    eyebrow.textContent = item.featured || item.id === "wedding" ? "MOST LOVED" : (item.category || "MADE FOR YOUR STORY").toUpperCase();
-    const title = document.createElement("h3");
-    title.textContent = titleText;
-    const price = document.createElement("p");
-    price.className = "package-price";
-    price.textContent = `From $${Number(item.price).toLocaleString("en-US")} USD`;
-    const description = document.createElement("p");
-    description.className = "package-description";
-    description.textContent = item.description;
-    const list = document.createElement("ul");
-    list.className = "package-deliverables";
-    item.deliverables.forEach((deliverable) => {
-      const li = document.createElement("li");
-      li.textContent = deliverable;
-      list.append(li);
-    });
-    const link = document.createElement("a");
-    link.className = "button button-dark";
-    link.href = `booking.html?service=${encodeURIComponent(item.id)}`;
-    link.append(document.createTextNode("Ask about this collection "));
-    const arrow = document.createElement("span");
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
-    link.append(arrow);
-    card.append(eyebrow, title, price, description, list, link);
-    grid.append(card);
-  });
-}
-renderPackages();
-if (document.querySelector("#package-grid") && window.location.protocol !== "file:") {
-  fetch("/api/public/services", { cache: "no-store" })
-    .then(async (response) => {
-      if (!response.ok) throw new Error(`Services could not be loaded (${response.status}).`);
-      const data = await response.json();
-      if (!Array.isArray(data)) throw new TypeError("The services response is not a list.");
-      renderPackages(data);
-    })
-    .catch((error) => {
-      console.error("Could not load studio services.", error);
-      const status = document.querySelector("#services-status");
-      if (status) status.textContent = "Live service details are temporarily unavailable. Please contact the studio for current pricing.";
-    });
-}
 
 const bookingService = document.querySelector("#booking-service");
 if (bookingService) {
@@ -210,7 +258,7 @@ if (bookingService) {
     if (option) bookingService.value = option.value;
   };
   setSelectedService();
-  if (window.location.protocol !== "file:") {
+  if (!bookingService.hasAttribute("data-static-options") && window.location.protocol !== "file:") {
     fetch("/api/public/services", { cache: "no-store" }).then(async (response) => {
       if (!response.ok) throw new Error(`Services could not be loaded (${response.status}).`);
       const services = await response.json();
@@ -232,8 +280,9 @@ async function loadPublishedTestimonials() {
   try {
     const response = await fetch("/api/public/testimonials", { cache: "no-store" });
     if (!response.ok) throw new Error(`Testimonials could not be loaded (${response.status}).`);
-    const testimonials = await response.json();
-    if (!Array.isArray(testimonials)) throw new TypeError("The testimonial response is not a list.");
+    const responseTestimonials = await response.json();
+    if (!Array.isArray(responseTestimonials)) throw new TypeError("The testimonial response is not a list.");
+    const testimonials = responseTestimonials.filter((item) => !String(item.id || "").startsWith("seed-"));
     if (reviews) {
       reviews.replaceChildren();
       testimonials.forEach((item) => {
@@ -294,35 +343,50 @@ async function applyPublicSettings() {
     const response = await fetch("/api/public/settings", { cache: "no-store" });
     if (!response.ok) throw new Error(`Website settings could not be loaded (${response.status}).`);
     const settings = await response.json();
-    document.querySelectorAll(".wordmark").forEach((wordmark) => { wordmark.textContent = settings.brandName; });
-    document.querySelectorAll(".announcement > span").forEach((announcement) => { announcement.textContent = settings.announcement; });
+    const brandName = settings.brandName === "Your Studio"
+      ? (window.STUDIO_CONFIG?.brandName || settings.brandName)
+      : settings.brandName;
+    const businessEmail = !settings.businessEmail || settings.businessEmail === "hello@yourstudio.com"
+      ? (window.STUDIO_CONFIG?.contactEmail || settings.businessEmail)
+      : settings.businessEmail;
+    const businessPhone = settings.businessPhone || window.STUDIO_CONFIG?.businessPhone || "";
+    const businessLocation = settings.businessLocation === "Brooklyn, New York"
+      ? (window.STUDIO_CONFIG?.businessLocation || settings.businessLocation)
+      : settings.businessLocation;
+    document.querySelectorAll(".wordmark").forEach((wordmark) => { wordmark.textContent = brandName; });
+    const announcementText = settings.announcement === "Now booking a limited number of 2026 celebrations"
+      ? window.STUDIO_CONFIG?.announcement
+      : settings.announcement;
+    if (announcementText) {
+      document.querySelectorAll(".announcement > span").forEach((announcement) => { announcement.textContent = announcementText; });
+    }
     const headline = document.querySelector(".hero h1");
     if (headline) headline.textContent = settings.heroHeadline;
     const subheading = document.querySelector(".hero-copy");
     if (subheading) subheading.textContent = settings.heroSubheading;
-    document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
-      link.href = `mailto:${settings.businessEmail}`;
-      if (link.textContent.includes("@")) link.textContent = settings.businessEmail;
+    document.querySelectorAll('a[href^="mailto:"]:not([data-contact-email])').forEach((link) => {
+      link.href = `mailto:${businessEmail}`;
+      if (link.textContent.includes("@")) link.textContent = businessEmail;
     });
     document.querySelectorAll('a[href^="https://instagram.com/"]').forEach((link) => { link.href = settings.instagramUrl; });
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => { link.href = settings.whatsappUrl; });
-    document.querySelectorAll(".inquiry-aside span:first-child").forEach((location) => { location.textContent = `Based in ${settings.businessLocation}`; });
+    document.querySelectorAll(".inquiry-aside span:first-child").forEach((location) => { location.textContent = `Based in ${businessLocation}`; });
     document.querySelectorAll(".contact-fact").forEach((fact) => {
       if (fact.querySelector("span")?.textContent === "LOCATION") {
         const location = fact.querySelector("p");
-        if (location) location.textContent = `${settings.businessLocation}\nBy appointment · Available worldwide`;
+        if (location) location.textContent = businessLocation;
       }
     });
-    document.querySelectorAll(".studio-location").forEach((location) => { location.textContent = `${settings.businessLocation}\nBy appointment · Available worldwide`; });
+    document.querySelectorAll(".studio-location").forEach((location) => { location.textContent = businessLocation; });
     const phone = document.querySelector("#business-phone");
     if (phone) {
-      phone.hidden = !settings.businessPhone;
-      phone.href = `tel:${settings.businessPhone.replace(/[^\d+]/g, "")}`;
-      phone.textContent = settings.businessPhone;
+      phone.hidden = !businessPhone;
+      phone.href = `tel:${businessPhone.replace(/[^\d+]/g, "")}`;
+      phone.textContent = businessPhone;
     }
     const mapLink = document.querySelector('a[href*="maps.google.com"]');
-    if (mapLink) mapLink.href = `https://maps.google.com/?q=${encodeURIComponent(settings.businessLocation)}`;
-    document.title = document.title.replace(/Your Photography Studio|Your Studio/g, settings.brandName);
+    if (mapLink) mapLink.href = `https://maps.google.com/?q=${encodeURIComponent(businessLocation)}`;
+    document.title = document.title.replace(/Your Photography Studio|Your Studio|UNDERSCORE CREATIVE LTD/g, brandName);
   } catch (error) {
     console.error("Could not apply published website settings.", error);
   }
@@ -334,6 +398,15 @@ if (bookingDate) {
   const today = new Date();
   bookingDate.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 }
+const projectPhone = document.querySelector("#enquiry-phone");
+projectPhone?.addEventListener("input", () => {
+  const phone = projectPhone.value.trim();
+  const normalizedPhone = phone.replace(/[\s().-]/g, "");
+  const valid = !phone || /^\+?[1-9]\d{7,14}$/.test(normalizedPhone);
+  projectPhone.setCustomValidity(valid ? "" : "Enter a valid phone number with country code, for example +254 7XX XXX XXX.");
+  if (valid) projectPhone.removeAttribute("aria-invalid");
+  else projectPhone.setAttribute("aria-invalid", "true");
+});
 
 const toast = document.querySelector("#toast");
 let toastTimeout;
@@ -349,26 +422,55 @@ async function submitInquiry(form, event) {
   if (!form.reportValidity()) return;
   const status = form.querySelector(".form-status");
   const submitButton = form.querySelector('button[type="submit"]');
-  const originalLabel = submitButton?.textContent;
+  const submitLabel = submitButton?.querySelector("[data-submit-label]");
+  const originalLabel = submitLabel?.textContent;
+  status?.classList.remove("is-success");
   const formData = new FormData(form);
+  const projectEnquiry = form.dataset.submissionMode === "project-enquiry";
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const phone = String(formData.get("phone") || "").trim();
+  const organization = String(formData.get("organization") || "").trim();
+  const session = String(formData.get("session") || "").trim();
+  const date = String(formData.get("date") || "");
+  const location = String(formData.get("location") || "").trim();
+  const additionalRequirements = String(formData.get("additionalRequirements") || "").trim();
+  const preferredContact = String(formData.get("preferredContact") || "").trim();
+  const projectDescription = String(formData.get("message") || "").trim();
+  const message = projectEnquiry
+    ? [
+      projectDescription,
+      `Organization or company: ${organization || "Not provided"}`,
+      `Service required: ${session}`,
+      `Preferred date: ${date}`,
+      `Event or shoot location: ${location}`,
+      `Additional requirements: ${additionalRequirements || "None provided"}`,
+      `Preferred contact method: ${preferredContact}`
+    ].join("\n\n")
+    : projectDescription;
   const inquiry = {
-    type: form.id === "contact-form" || !form.classList.contains("booking-form") ? "contact" : "booking",
-    name: String(formData.get("name") || "").trim(),
-    email: String(formData.get("email") || "").trim(),
-    phone: String(formData.get("phone") || "").trim(),
-    session: String(formData.get("session") || "").trim(),
+    type: form.dataset.inquiryType || (form.id === "contact-form" ? "contact" : "booking"),
+    name,
+    email,
+    phone,
+    organization,
+    session,
     subject: String(formData.get("subject") || "").trim(),
-    date: String(formData.get("date") || ""),
+    date,
     time: String(formData.get("time") || ""),
-    location: String(formData.get("location") || "").trim(),
-    message: String(formData.get("message") || "").trim(),
+    location,
+    additionalRequirements,
+    preferredContact,
+    message,
     createdAt: new Date().toISOString()
   };
+  if (projectEnquiry) inquiry.subject = `Project enquiry: ${session}`;
   const endpoint = window.STUDIO_CONFIG?.bookingEndpoint;
   if (submitButton) {
     submitButton.disabled = true;
     submitButton.setAttribute("aria-busy", "true");
   }
+  if (submitLabel) submitLabel.textContent = "Sending enquiry…";
   if (status) status.textContent = endpoint ? "Sending your note securely…" : "The secure request form is unavailable. Please contact the studio.";
   try {
     if (!endpoint) throw new Error("The secure booking service is not configured.");
@@ -377,32 +479,53 @@ async function submitInquiry(form, event) {
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(inquiry)
     });
-    if (!response.ok) throw new Error(`The booking service responded with ${response.status}.`);
     const result = await response.json();
     if (!result || typeof result !== "object" || Array.isArray(result)) throw new TypeError("The booking service returned an invalid response.");
+    if (!response.ok) {
+      const errorMessage = typeof result.error === "string" ? result.error : `The request service responded with ${response.status}.`;
+      throw new Error(errorMessage);
+    }
+    if (result.received !== true) throw new TypeError("The request service did not confirm receipt of the enquiry.");
     form.reset();
     const confirmed = result.confirmationEmailSent === true;
-    const confirmationMessage = confirmed
-      ? "Your request is in, and a confirmation email is on its way."
-      : result.confirmationEmailFailed === true
-        ? "Your request has reached the studio, but we couldn’t send the confirmation email. Please contact the studio if you need a receipt."
-        : "Your request has reached the studio. Email confirmation is not configured for this endpoint yet.";
-    if (status) status.textContent = confirmationMessage;
-    const toastMessage = confirmed
-      ? "Request received. Check your inbox for confirmation."
-      : result.confirmationEmailFailed === true
-        ? "Request received, but confirmation email delivery failed."
-        : "Your request has reached the studio.";
+    const confirmationMessage = projectEnquiry
+      ? "Enquiry received. This is a request for availability and a quotation, not a confirmed booking. The studio will follow up using your preferred contact method."
+      : confirmed
+        ? "Your request is in, and a confirmation email is on its way."
+        : result.confirmationEmailFailed === true
+          ? "Your request has reached the studio, but we couldn’t send the confirmation email. Please contact the studio if you need a receipt."
+          : "Your request has reached the studio. Email confirmation is not configured for this endpoint yet.";
+    if (status) {
+      status.textContent = confirmationMessage;
+      status.classList.add("is-success");
+    }
+    const toastMessage = projectEnquiry
+      ? "Enquiry received. No booking has been confirmed."
+      : confirmed
+        ? "Request received. Check your inbox for confirmation."
+        : result.confirmationEmailFailed === true
+          ? "Request received, but confirmation email delivery failed."
+          : "Your request has reached the studio.";
     showToast(toastMessage);
   } catch (error) {
     console.error("Could not submit the photography inquiry.", error);
-    if (status) status.textContent = "We couldn’t send your request just now. Please try again or email hello@yourstudio.com.";
+    if (status) {
+      status.classList.remove("is-success");
+      const message = error instanceof TypeError
+        ? "The request service is unavailable or returned an unexpected response. Please try again or email the studio."
+        : error instanceof SyntaxError
+          ? "The request service returned an unexpected response. Please try again or email the studio."
+          : error instanceof Error
+            ? `We couldn’t send your enquiry: ${error.message}`
+            : "We couldn’t send your enquiry. Please try again or email the studio.";
+      status.textContent = `${message} You can also contact ${window.STUDIO_CONFIG?.contactEmail || "the studio"}.`;
+    }
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.removeAttribute("aria-busy");
-      if (originalLabel) submitButton.textContent = originalLabel;
     }
+    if (submitLabel && originalLabel) submitLabel.textContent = originalLabel;
   }
 }
 document.querySelectorAll("#booking-form, #contact-form").forEach((form) => form.addEventListener("submit", (event) => submitInquiry(form, event)));
@@ -424,6 +547,17 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
 document.addEventListener("keydown", (event) => {
   if (!imageDialog?.open) return;
-  if (event.key === "ArrowLeft") showGalleryImage(activeImageIndex - 1);
-  if (event.key === "ArrowRight") showGalleryImage(activeImageIndex + 1);
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeDialog(imageDialog);
+    return;
+  }
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    showGalleryImage(activeImageIndex - 1);
+  }
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    showGalleryImage(activeImageIndex + 1);
+  }
 });

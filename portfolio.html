@@ -1,47 +1,160 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ed">
-    <meta name="description" content="Browse Your Studio photography: weddings, portraits, fashion, events, landscapes, lifestyle, commercial work, and graduation portraits.">
-    <title>Selected Work — Your Photography Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#EFF5F8">
+    <meta name="description" content="Explore UNDERSCORE CREATIVE LTD photography galleries: weddings, birthday shoots, corporate photography, graduation and personal photography.">
+    <title>Photography Portfolio — UNDERSCORE CREATIVE LTD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="portfolio-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="announcement"><span>Now booking a limited number of 2026 celebrations</span><a href="booking.html">Inquire for your date <span aria-hidden="true">↗</span></a></div>
-    <header class="site-header" id="top"><a class="wordmark" href="index.html" aria-label="Your Studio home">your<span>studio</span><i>.</i></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="services.html">Services</a><details class="nav-more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="testimonials.html">Kind words</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></div></details><a class="nav-inquire" href="booking.html">Book a session <span aria-hidden="true">↗</span></a></nav></header>
+    <div class="announcement"><span>Photography · Film · Visual storytelling</span><a href="booking.html">Enquire about a project <span aria-hidden="true">↗</span></a></div>
+    <header class="site-header" id="top">
+      <a class="wordmark" href="index.html" aria-label="UNDERSCORE CREATIVE LTD home">UNDERSCORE CREATIVE LTD</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="approach.html">Our Approach</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-inquire" href="booking.html">Book a photoshoot <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
     <main id="main">
-      <section class="page-hero page-hero-portfolio"><div class="page-hero-content"><p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> The good, the real, the in-between</p><h1>Stories in <em>the making.</em></h1><p>Every frame a little piece of a real life. Browse a few of the ones I’ve been lucky enough to witness.</p></div></section>
-      <section class="portfolio page-portfolio section-pad" id="collections">
-        <div class="section-heading"><div><p class="eyebrow">Eight ways to tell a story</p><h2>Find your <em>kind of feeling.</em></h2></div><p class="section-aside">Choose a collection, settle in,<br>and stay a little while.</p></div>
-        <div class="gallery-filters" role="group" aria-label="Filter portfolio">
-          <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">Everything</button>
-          <button type="button" class="filter-button" data-filter="weddings" aria-pressed="false">Weddings</button>
-          <button type="button" class="filter-button" data-filter="portraits" aria-pressed="false">Portraits</button>
-          <button type="button" class="filter-button" data-filter="fashion" aria-pressed="false">Fashion</button>
-          <button type="button" class="filter-button" data-filter="events" aria-pressed="false">Events</button>
-          <button type="button" class="filter-button" data-filter="nature" aria-pressed="false">Nature</button>
-          <button type="button" class="filter-button" data-filter="lifestyle" aria-pressed="false">Lifestyle</button>
-          <button type="button" class="filter-button" data-filter="commercial" aria-pressed="false">Commercial</button>
-          <button type="button" class="filter-button" data-filter="graduation" aria-pressed="false">Graduation</button>
+      <section class="portfolio-page-intro" data-portfolio-landing aria-labelledby="portfolio-title">
+        <div class="portfolio-page-heading">
+          <p class="eyebrow">UNDERSCORE CREATIVE LTD · PORTFOLIO</p>
+          <h1 id="portfolio-title">Stories, in <em>their own light.</em></h1>
+          <p>Photography and film for celebrations, organizations and people. Choose a gallery to explore published work.</p>
         </div>
-        <div class="gallery-grid portfolio-grid">
-          <button id="weddings" class="gallery-card gallery-card-tall" type="button" data-category="weddings" data-full="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90" data-title="A quiet kind of forever" aria-label="View wedding photograph, A quiet kind of forever"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=950&q=85" alt="A newlywed couple embracing in a garden" loading="lazy"><span class="card-overlay"><span>WEDDINGS</span><span class="card-title">A quiet kind<br>of forever</span><span class="card-open">↗</span></span></button>
-          <button id="portraits" class="gallery-card" type="button" data-category="portraits" data-full="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90" data-title="The way you are" aria-label="View portrait photograph, The way you are"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=850&q=85" alt="An expressive natural-light portrait" loading="lazy"><span class="card-overlay"><span>PORTRAITS</span><span class="card-title">The way<br>you are</span><span class="card-open">↗</span></span></button>
-          <button id="fashion" class="gallery-card" type="button" data-category="fashion" data-full="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=90" data-title="In good company" aria-label="View fashion photograph, In good company"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=850&q=85" alt="A fashion portrait in sunlit city surroundings" loading="lazy"><span class="card-overlay"><span>FASHION</span><span class="card-title">In good<br>company</span><span class="card-open">↗</span></span></button>
-          <button id="events" class="gallery-card gallery-card-wide" type="button" data-category="events" data-full="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=2000&q=90" data-title="A room full of reasons" aria-label="View event photograph, A room full of reasons"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85" alt="A candlelit event table set for a celebration" loading="lazy"><span class="card-overlay"><span>EVENTS</span><span class="card-title">A room full<br>of reasons</span><span class="card-open">↗</span></span></button>
-          <button id="nature" class="gallery-card" type="button" data-category="nature" data-full="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=90" data-title="Where the day slows down" aria-label="View landscape photograph, Where the day slows down"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=850&q=85" alt="Rolling hills at sunrise under a muted sky" loading="lazy"><span class="card-overlay"><span>NATURE & LANDSCAPES</span><span class="card-title">Where the day<br>slows down</span><span class="card-open">↗</span></span></button>
-          <button id="lifestyle" class="gallery-card gallery-card-tall" type="button" data-category="lifestyle" data-full="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1600&q=90" data-title="An ordinary Sunday" aria-label="View lifestyle photograph, An ordinary Sunday"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=850&q=85" alt="A family sharing an unhurried moment at home" loading="lazy"><span class="card-overlay"><span>LIFESTYLE</span><span class="card-title">An ordinary<br>Sunday</span><span class="card-open">↗</span></span></button>
-          <button id="commercial" class="gallery-card" type="button" data-category="commercial" data-full="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=90" data-title="A study in good things" aria-label="View commercial photograph, A study in good things"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=850&q=85" alt="Carefully styled product and fashion editorial" loading="lazy"><span class="card-overlay"><span>COMMERCIAL</span><span class="card-title">A study in<br>good things</span><span class="card-open">↗</span></span></button>
-          <button id="graduation" class="gallery-card" type="button" data-category="graduation" data-full="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=90" data-title="The beginning of everything" aria-label="View graduation photograph, The beginning of everything"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=850&q=85" alt="Graduates celebrating together outdoors" loading="lazy"><span class="card-overlay"><span>GRADUATION</span><span class="card-title">The beginning<br>of everything</span><span class="card-open">↗</span></span></button>
+        <p class="portfolio-placeholder-note">Cover images marked “Sample” are temporary layout placeholders, not Underscore client work. Published photo counts come from the studio gallery.</p>
+        <div class="portfolio-category-grid" aria-label="Photography categories">
+          <article class="portfolio-category-card" data-category-card="weddings">
+            <a class="portfolio-category-cover" href="portfolio.html?category=weddings" aria-label="View Weddings gallery">
+              <img data-cover-image src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Sample wedding cover image; not UNDERSCORE CREATIVE client work" loading="lazy" decoding="async">
+              <span class="portfolio-sample-badge" data-cover-badge>SAMPLE COVER</span>
+              <span class="portfolio-cover-index">01</span>
+            </a>
+            <div class="portfolio-category-copy">
+              <p class="portfolio-category-count" data-photo-count>Loading published photograph count…</p>
+              <h2><a href="portfolio.html?category=weddings">Weddings</a></h2>
+              <p>Honest, attentive coverage of the people and moments that make the day yours.</p>
+              <a class="text-link" href="portfolio.html?category=weddings">View Gallery <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-category-card" data-category-card="birthdays">
+            <a class="portfolio-category-cover" href="portfolio.html?category=birthdays" aria-label="View Birthday Shoots gallery">
+              <img data-cover-image src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Sample birthday celebration cover image; not UNDERSCORE CREATIVE client work" loading="lazy" decoding="async">
+              <span class="portfolio-sample-badge" data-cover-badge>SAMPLE COVER</span>
+              <span class="portfolio-cover-index">02</span>
+            </a>
+            <div class="portfolio-category-copy">
+              <p class="portfolio-category-count" data-photo-count>Loading published photograph count…</p>
+              <h2><a href="portfolio.html?category=birthdays">Birthday Shoots</a></h2>
+              <p>Personal, joyful images that hold on to the energy of a special gathering.</p>
+              <a class="text-link" href="portfolio.html?category=birthdays">View Gallery <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-category-card" data-category-card="corporate">
+            <a class="portfolio-category-cover" href="portfolio.html?category=corporate" aria-label="View Corporate Photography gallery">
+              <img data-cover-image src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Sample workplace cover image; not UNDERSCORE CREATIVE client work" loading="lazy" decoding="async">
+              <span class="portfolio-sample-badge" data-cover-badge>SAMPLE COVER</span>
+              <span class="portfolio-cover-index">03</span>
+            </a>
+            <div class="portfolio-category-copy">
+              <p class="portfolio-category-count" data-photo-count>Loading published photograph count…</p>
+              <h2><a href="portfolio.html?category=corporate">Corporate Photography</a></h2>
+              <p>People, places and ideas presented with clarity and a professional eye.</p>
+              <a class="text-link" href="portfolio.html?category=corporate">View Gallery <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-category-card" data-category-card="graduation">
+            <a class="portfolio-category-cover" href="portfolio.html?category=graduation" aria-label="View Graduation gallery">
+              <img data-cover-image src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Sample graduation cover image; not UNDERSCORE CREATIVE client work" loading="lazy" decoding="async">
+              <span class="portfolio-sample-badge" data-cover-badge>SAMPLE COVER</span>
+              <span class="portfolio-cover-index">04</span>
+            </a>
+            <div class="portfolio-category-copy">
+              <p class="portfolio-category-count" data-photo-count>Loading published photograph count…</p>
+              <h2><a href="portfolio.html?category=graduation">Graduation</a></h2>
+              <p>Warm portraits to celebrate the work, the people and what comes next.</p>
+              <a class="text-link" href="portfolio.html?category=graduation">View Gallery <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-category-card" data-category-card="personal">
+            <a class="portfolio-category-cover" href="portfolio.html?category=personal" aria-label="View Personal Photography gallery">
+              <img data-cover-image src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Sample portrait cover image; not UNDERSCORE CREATIVE client work" loading="lazy" decoding="async">
+              <span class="portfolio-sample-badge" data-cover-badge>SAMPLE COVER</span>
+              <span class="portfolio-cover-index">05</span>
+            </a>
+            <div class="portfolio-category-copy">
+              <p class="portfolio-category-count" data-photo-count>Loading published photograph count…</p>
+              <h2><a href="portfolio.html?category=personal">Personal Photography</a></h2>
+              <p>Relaxed, thoughtful portraits that feel like the person in front of the lens.</p>
+              <a class="text-link" href="portfolio.html?category=personal">View Gallery <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
-        <p class="gallery-note">A little glimpse of the stories we get to tell. <a href="booking.html">Maybe yours is next <span aria-hidden="true">↗</span></a></p>
+        <p class="portfolio-landing-status" id="portfolio-landing-status" role="status" aria-live="polite"></p>
       </section>
-      <section class="page-cta"><p class="eyebrow">YOUR STORY, YOUR WAY</p><h2>Let’s make something <em>that feels like you.</em></h2><a class="button button-light" href="booking.html">Start a conversation <span aria-hidden="true">↗</span></a></section>
-      <dialog class="image-dialog" id="image-dialog" aria-label="Portfolio image viewer"><button class="dialog-close" type="button" aria-label="Close image">×</button><img src="" alt=""><p></p><button class="image-prev" type="button" aria-label="Previous image">←</button><button class="image-next" type="button" aria-label="Next image">→</button><button class="fullscreen-button" type="button" aria-label="View fullscreen">⛶</button></dialog>
+
+      <section class="portfolio-gallery-view" data-portfolio-gallery hidden aria-labelledby="gallery-title">
+        <div class="portfolio-gallery-heading">
+          <a class="portfolio-back-link" href="portfolio.html"><span aria-hidden="true">←</span> All categories</a>
+          <p class="eyebrow">UNDERSCORE CREATIVE LTD · PHOTOGRAPHY</p>
+          <h1 id="gallery-title"></h1>
+          <p id="gallery-description"></p>
+          <div class="portfolio-gallery-actions">
+            <a class="button button-dark" href="booking.html">Book a photoshoot <span aria-hidden="true">↗</span></a>
+            <a class="button button-light pic-time-link" href="https://creativeunderscore.pic-time.com/client" target="_blank" rel="noopener noreferrer">Private client galleries on Pic-Time <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="portfolio-gallery-status" id="gallery-status" role="status" aria-live="polite">Loading published photographs…</p>
+        </div>
+        <div class="gallery-grid portfolio-grid" id="portfolio-gallery-grid" aria-label="Published photographs"></div>
+        <div class="portfolio-gallery-empty" id="gallery-empty" hidden>
+          <p>No published photographs in this gallery yet.</p>
+          <p>Check back soon or get in touch to discuss a photoshoot.</p>
+          <a class="text-link" href="booking.html">Book a photoshoot <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="page-cta">
+        <p class="eyebrow">YOUR STORY, YOUR WAY</p>
+        <h2>Let’s make something <em>that feels like you.</em></h2>
+        <a class="button button-dark" href="booking.html">Book a photoshoot <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <dialog class="image-dialog portfolio-lightbox" id="image-dialog" aria-label="Photography viewer">
+        <button class="dialog-close" type="button" aria-label="Close image viewer">×</button>
+        <button class="image-prev" type="button" aria-label="Previous photograph">←</button>
+        <img alt="">
+        <button class="image-next" type="button" aria-label="Next photograph">→</button>
+        <p></p>
+        <span class="image-counter" aria-live="polite" aria-atomic="true"></span>
+      </dialog>
     </main>
-    <footer class="site-footer"><a class="wordmark footer-wordmark" href="index.html">your<span>studio</span><i>.</i></a><p>Photographs with a point of view.<br>Made with love in New York & everywhere.</p><div class="footer-links"><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="account.html">Client portal</a><a href="contact.html">Contact</a><span>© YOUR STUDIO 2026</span></div></footer>
+
+    <footer class="site-footer portfolio-footer">
+      <a class="wordmark footer-wordmark" href="index.html">UNDERSCORE CREATIVE LTD</a>
+      <p>Visual stories for organizations, brands and people.<br>Nairobi, Kenya · +254 774 512 227</p>
+      <div class="footer-links">
+        <a href="https://www.underscoremngcreatives.co.ke/" target="_blank" rel="noopener noreferrer">Existing company website</a>
+        <a href="mailto:Underscorephotos@gmail.com" data-contact-email>Email</a>
+        <a href="tel:+254774512227">Call</a>
+        <a class="pic-time-link" href="https://creativeunderscore.pic-time.com/client" target="_blank" rel="noopener noreferrer">Pic-Time client galleries ↗</a>
+        <span>© <span id="copyright-year">2026</span> UNDERSCORE CREATIVE LTD</span>
+      </div>
+    </footer>
   </body>
 </html>

@@ -3,21 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#262722">
+    <meta name="theme-color" content="#EFF5F8">
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Secure photography studio administration dashboard.">
-    <title>Studio Admin — Your Photography Studio</title>
+    <title>Studio Admin — UNDERSCORE CREATIVE LTD</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="admin.css">
+    <script src="config.js"></script>
     <script src="admin.js" defer></script>
   </head>
   <body class="admin-body">
     <a class="skip-link" href="#admin-main">Skip to dashboard</a>
     <main id="admin-main">
       <section class="login-view" id="login-view" aria-labelledby="login-title">
-        <a class="admin-wordmark" href="index.html">your<span>studio</span><i>.</i></a>
+        <a class="admin-wordmark" href="index.html">UNDERSCORE CREATIVE LTD</a>
         <div class="login-card">
           <p class="eyebrow">PRIVATE STUDIO ACCESS</p>
           <h1 id="login-title">Welcome <em>back.</em></h1>
@@ -35,7 +36,7 @@
 
       <section class="admin-app" id="admin-app" hidden>
         <aside class="admin-sidebar" id="admin-sidebar">
-          <a class="admin-wordmark" href="index.html">your<span>studio</span><i>.</i></a>
+          <a class="admin-wordmark" href="index.html">UNDERSCORE CREATIVE LTD</a>
           <p class="sidebar-label">WORKSPACE</p>
           <nav class="admin-nav" aria-label="Administrator navigation">
             <button type="button" class="admin-nav-item is-active" data-page="overview"><span>◫</span>Overview</button>
@@ -53,7 +54,7 @@
         <div class="admin-workspace">
           <header class="admin-topbar">
             <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Open dashboard menu"><span></span><span></span></button>
-            <div class="topbar-crumb">Your Studio <span>/</span> <strong id="current-page-label">Overview</strong></div>
+            <div class="topbar-crumb">UNDERSCORE CREATIVE LTD <span>/</span> <strong id="current-page-label">Overview</strong></div>
             <div class="topbar-user"><span class="user-avatar" id="user-avatar">S</span><span class="user-details"><strong id="user-email">Studio account</strong><small id="user-role">Administrator</small></span><button class="signout-button" id="signout" type="button">Sign out ↗</button></div>
           </header>
 
@@ -84,7 +85,7 @@
             <section class="admin-page" id="page-gallery" aria-labelledby="gallery-title" hidden>
               <div class="page-heading compact-heading"><div><p class="eyebrow">EVERY STORY, BEAUTIFULLY KEPT</p><h1 id="gallery-title">The <em>gallery.</em></h1></div><span class="permission-note">Uploads stay on this server</span></div>
               <div class="gallery-tools">
-                <form id="upload-form" class="panel upload-panel"><p class="eyebrow">ADD TO THE COLLECTION</p><h2>Upload <em>photographs.</em></h2><label class="upload-drop" for="photo-files"><span aria-hidden="true">＋</span><strong>Choose images from your device</strong><small>JPEG, PNG, or WebP · Up to 12 MB each · 10 at a time</small><input type="file" id="photo-files" name="photos" accept="image/jpeg,image/png,image/webp" multiple required></label><div class="upload-options"><label>Category<input name="category" required placeholder="Weddings, portraits, editorial…"></label><label>Album<select name="albumId" id="upload-album"><option value="">No album</option></select></label></div><label class="field-label">Description (applies to selected images)<input name="description" maxlength="300" placeholder="A short, thoughtful caption"></label><button class="admin-button admin-button-dark" type="submit">Upload selected images <span aria-hidden="true">↗</span></button><p class="form-message" id="upload-message" role="status" aria-live="polite"></p></form>
+                <form id="upload-form" class="panel upload-panel"><p class="eyebrow">ADD TO THE COLLECTION</p><h2>Upload <em>photographs.</em></h2><label class="upload-drop" for="photo-files"><span aria-hidden="true">＋</span><strong>Choose images from your device</strong><small>JPEG, PNG, or WebP · Up to 12 MB each · 10 at a time</small><input type="file" id="photo-files" name="photos" accept="image/jpeg,image/png,image/webp" multiple required></label><div class="upload-options"><label>Category<input name="category" list="portfolio-photo-categories" required placeholder="Choose or enter a category"></label><datalist id="portfolio-photo-categories"><option value="Weddings"><option value="Birthday Shoots"><option value="Corporate Photography"><option value="Graduation"><option value="Personal Photography"></datalist><label>Album<select name="albumId" id="upload-album"><option value="">No album</option></select></label></div><label class="field-label">Description (applies to selected images)<input name="description" maxlength="300" placeholder="A short, thoughtful caption"></label><button class="admin-button admin-button-dark" type="submit">Upload selected images <span aria-hidden="true">↗</span></button><p class="form-message" id="upload-message" role="status" aria-live="polite"></p></form>
                 <article class="panel album-panel"><p class="eyebrow">KEEP THINGS TOGETHER</p><h2>Your <em>albums.</em></h2><form id="album-form" class="album-form"><label>New album<input id="album-name" name="name" required maxlength="120" placeholder="Name a new album"></label><label>Client access<select id="album-client" name="clientId"><option value="">Public portfolio album</option></select></label><label class="album-delivery-setting"><input id="album-delivered" name="delivered" type="checkbox"><span>Make available to the client now</span></label><button class="admin-button admin-button-outline" type="submit">Create album ＋</button></form><div class="album-list" id="album-list"></div></article>
               </div>
               <div class="gallery-toolbar"><div><p class="eyebrow">IN YOUR COLLECTION</p><h2>Photographs <em>& details.</em></h2></div><label class="filter-field"><span class="sr-only">Filter gallery by album</span><select id="gallery-album-filter"><option value="">All albums</option></select></label></div>
@@ -115,7 +116,7 @@
             </section>
 
             <section class="admin-page" id="page-settings" aria-labelledby="settings-title" hidden>
-              <div class="page-heading compact-heading"><div><p class="eyebrow">A FEW THINGS ABOUT YOUR STUDIO</p><h1 id="settings-title">Website <em>settings.</em></h1></div></div>
+              <div class="page-heading compact-heading"><div><p class="eyebrow">A FEW THINGS ABOUT UNDERSCORE CREATIVE LTD</p><h1 id="settings-title">Website <em>settings.</em></h1></div></div>
               <form id="settings-form" class="panel settings-form"><div class="settings-section"><p class="eyebrow">BUSINESS DETAILS</p><div class="settings-grid"><label>Business name<input name="brandName" required maxlength="100"></label><label>Business email<input name="businessEmail" type="email" required></label><label>Phone<input name="businessPhone" type="tel"></label><label>Location<input name="businessLocation"></label><label>Instagram URL<input name="instagramUrl" type="url"></label><label>WhatsApp URL<input name="whatsappUrl" type="url"></label></div></div><div class="settings-section"><p class="eyebrow">HOMEPAGE</p><div class="settings-grid"><label class="field-span">Announcement bar<input name="announcement"></label><label class="field-span">Hero headline<input name="heroHeadline"></label><label class="field-span">Hero subheading<textarea name="heroSubheading" rows="3"></textarea></label></div></div><div class="settings-submit"><p class="form-message" id="settings-message" role="status" aria-live="polite"></p><button class="admin-button admin-button-dark" type="submit">Save website settings <span aria-hidden="true">↗</span></button></div></form>
               <section class="panel integration-settings" aria-labelledby="integrations-title">
                 <div class="integration-heading"><div><p class="eyebrow">CONNECT WHEN YOU’RE READY</p><h2 id="integrations-title">Integrations <em>&amp; delivery.</em></h2></div><button class="admin-button admin-button-outline" type="button" id="refresh-integrations">Refresh status ↻</button></div>

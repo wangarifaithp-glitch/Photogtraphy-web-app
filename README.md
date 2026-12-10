@@ -14,6 +14,38 @@ Put the generated random value in `SESSION_SECRET`. Set each account password to
 
 Open `http://127.0.0.1:3000/admin.html` and sign in with an account from `ADMIN_USERS_JSON`. Use the `admin` role for full access or `editor` for the limited role. Account roles and passwords are provisioned from the server environment; they are not editable in the browser.
 
+## Independent FastAPI backend
+
+The Python API lives in `backend/` and runs independently from the existing Node.js application. It uses FastAPI, SQLAlchemy, Pydantic, Alembic, and PostgreSQL; no frontend framework is used.
+
+From PowerShell:
+
+```powershell
+Set-Location backend
+Copy-Item .env.example .env
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Create a PostgreSQL database and user, then edit `backend/.env` with its `DATABASE_URL`. Replace `SECRET_KEY` with a unique random value of at least 32 characters (for example, generate one with `python -c "import secrets; print(secrets.token_urlsafe(48))"`). Never commit `.env` or share its values.
+
+Initialize the schema, create the first administrator interactively, and start the API:
+
+```powershell
+alembic upgrade head
+python -m app.cli create-admin
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The development API documentation is available at `http://127.0.0.1:8000/docs`. Run the backend tests from `backend/` with `pytest`; they use an in-memory SQLite database and do not require PostgreSQL. The application itself is configured for PostgreSQL and does not create tables automatically; apply changes through Alembic migrations.
+
+The initial migration creates administrator, enquiry, enquiry status-history, gallery-category, and photograph tables, then seeds the five standard categories as unpublished. Re-run `python -m app.cli seed-gallery-categories` to add any missing categories without duplicating existing ones. Create an administrator with `python -m app.cli create-admin`.
+
+The public endpoint `POST /api/enquiries` accepts website enquiries and returns an enquiry reference ID; the previous `POST /api/public/inquiries` path remains as a compatibility alias. Admin bearer tokens are issued at `POST /api/auth/token`. Authorized administrators and editors can filter/paginate with `GET /api/admin/enquiries`, retrieve one record with `GET /api/admin/enquiries/{id}`, and update its status with `PATCH /api/admin/enquiries/{id}`. Only the `admin` role can permanently delete a record with `DELETE /api/admin/enquiries/{id}`. Supported statuses are `new`, `reviewing`, `awaiting_client_response`, `quotation_sent`, `confirmed`, `completed`, and `cancelled`. Enquiry submissions and administrative status changes are recorded in the status history table. Gallery photographs reference HTTPS URLs, S3 object URIs, or relative private-storage paths and require descriptive alternative text; no image binaries are stored in PostgreSQL and image upload/storage is not implemented here. A newly submitted request starts as `new` and is not a confirmed booking.
+
+The browser form still posts to the existing Node route by default. To point it at this API, change `bookingEndpoint` in `config.js` to `http://127.0.0.1:8000/api/enquiries` and configure `CORS_ORIGINS` for the frontend origin. This optional switch is not applied automatically; until then the Node service remains the active enquiry store.
+
 ## Automatic GitHub publishing
 
 When this project is open in VS Code, the automatic publishing task watches for file changes. After a file has been quiet for two seconds, it commits that file and pushes the commit to `origin` on the current branch. GitHub authentication must already be configured for Git. The task only stages paths that changed while it was running; it does not include unrelated pre-existing changes. `.env` and `data/` remain ignored by Git.
@@ -33,6 +65,18 @@ Clients can register from the **Client portal** link in the site footer. Registr
 For local development, verification and reset links are written to the Node server console. For production, configure `PUBLIC_BASE_URL` as the public HTTPS origin and set both `RESEND_API_KEY` and `AUTH_EMAIL_FROM` in the server environment. The sender must be verified with Resend. Production startup refuses to run without HTTPS and email delivery configuration so password recovery is available. The same mail integration sends booking-request receipts; a receipt confirms the request was received, not that the date is booked.
 
 To deliver a private gallery, open **Admin → Gallery**, create an album, assign it to the client’s email, and select **Make available to the client now** (or toggle **Delivered** on an existing album). Upload the client’s photographs into that album. Private albums are omitted from the public portfolio; their images require the owning client’s active session or an administrator/editor session. Empty the album before deleting it or changing its assigned client.
+
+## Public photography portfolio
+
+The public portfolio has Weddings, Birthday Shoots, Corporate Photography, Graduation, and Personal Photography galleries. Upload approved images in **Admin → Gallery**, use one of those category names (the upload field offers them as suggestions), and leave the album set to **Public portfolio album**. Client-assigned albums remain private and are not counted or displayed publicly. Published gallery counts update from the photo API; each category can hold at least 30 photos, and the current public-photo API returns up to 300.
+
+Each category opens as a distinct `portfolio.html?category=<category>` view. Galleries contain only published uploaded photos; empty galleries are not filled with fabricated images. The five landing-page cover samples are explicitly labeled and can be replaced in `portfolio.html`. Pic-Time links are configured in `config.js` to the client gallery URL. Public client feedback excludes placeholder records with `seed-` IDs; publish only feedback the client has approved for sharing.
+
+## Company pages
+
+The public **About**, **Services**, and **Our Approach** pages explain the company's organizational photography and film capabilities, project workflow, and working-together expectations. Services are presented without assumed package prices or fixed delivery promises; project scope, usage, payment terms, and deliverables are discussed and agreed for each assignment.
+
+The project enquiry form validates details in the browser and submits to `/api/public/inquiries` as an enquiry, not a confirmed booking. By default, the existing Node service receives it and stores it in SQLite. The independent FastAPI/PostgreSQL API is available under `backend/`; the frontend has not been switched to it, so PostgreSQL is not yet the website's system of record.
 
 ## Third-party integration scaffolds
 

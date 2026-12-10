@@ -4,3 +4,7 @@ node_modules/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

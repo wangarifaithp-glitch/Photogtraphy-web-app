@@ -1,39 +1,89 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ed">
-    <meta name="description" content="Meet Jules, the photographer behind Your Studio. A thoughtful, people-first approach to fine-art photography in New York and everywhere.">
-    <title>About Jules — Your Photography Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#EFF5F8">
+    <meta name="description" content="Learn how UNDERSCORE CREATIVE LTD creates photography and film to document organizational work, communicate clearly and preserve important moments.">
+    <title>About — UNDERSCORE CREATIVE LTD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="announcement"><span>Now booking a limited number of 2026 celebrations</span><a href="booking.html">Inquire for your date <span aria-hidden="true">↗</span></a></div>
-    <header class="site-header" id="top">
-      <a class="wordmark" href="index.html" aria-label="Your Studio home">your<span>studio</span><i>.</i></a>
+    <header class="site-header home-header" id="top">
+      <a class="home-brand" href="index.html" aria-label="UNDERSCORE CREATIVE LTD home">
+        <span class="home-brand-name">UNDERSCORE</span><span class="home-brand-subtitle">CREATIVE LTD</span>
+      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a>
-        <details class="nav-more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="testimonials.html">Kind words</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></div></details>
-        <a class="nav-inquire" href="booking.html">Book a session <span aria-hidden="true">↗</span></a>
+      <nav class="primary-nav home-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="approach.html">Our Approach</a><a href="contact.html">Contact</a><a class="nav-inquire home-nav-cta" href="booking.html">Enquire now <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
-    <main id="main">
-      <section class="page-hero page-hero-about"><div class="page-hero-content"><p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> A face behind the camera</p><h1>Hi, I’m <em>Jules.</em></h1><p>Photographer, chronic golden-hour chaser, and believer that the best pictures happen when you forget the camera’s there.</p></div></section>
-      <section class="about-story section-pad">
-        <div class="about-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=85" alt="Jules, photographer and founder of Your Studio" fetchpriority="high"><span>USUALLY HOLDING A CAMERA. SOMETIMES A COFFEE.</span></div>
-        <div class="about-copy"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>People first.<br><em>Always.</em></h2><p class="body-large">I’m Jules—the photographer behind Your Studio. For the last ten years, I’ve been making pictures for people with a lot of love in their lives and no interest in pretending to be anyone else.</p><p>I grew up with my dad’s old film camera always within reach. These days I still love the beautiful light, but it’s the human stuff that gets me: a deep breath before the vows, the way your person finds your hand without looking, the dance floor after dinner.</p><p>My job isn’t to make a day look perfect. It’s to help you feel comfortable enough to be in it—and make something honest you’ll want to keep coming back to.</p><div class="signature">So glad you’re here, <span>Jules</span></div><a class="button button-dark" href="booking.html">Let’s make something together <span aria-hidden="true">↗</span></a></div>
+    <main id="main" class="capability-page">
+      <section class="capability-hero" aria-labelledby="about-title">
+        <div class="capability-container capability-hero-grid">
+          <div>
+            <p class="eyebrow">ABOUT UNDERSCORE · PHOTOGRAPHY &amp; FILM</p>
+            <h1 id="about-title">Visual stories for <em>work that matters.</em></h1>
+          </div>
+          <div class="capability-hero-copy">
+            <p>UNDERSCORE CREATIVE LTD creates photography and film that help organisations document their work, communicate clearly and preserve the moments that matter.</p>
+            <a class="home-button home-button-primary" href="booking.html">Discuss a project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="capability-container capability-hero-foot"><span>NAIROBI, KENYA</span><span>01 — WHO WE ARE</span></div>
       </section>
-      <section class="about-philosophy">
-        <div><p class="eyebrow">A THOUGHTFUL APPROACH</p><h2>Honest work.<br><em>Room to be yourself.</em></h2></div>
-        <p>Ten years, hundreds of stories, and one thing I know for sure: the photographs that matter most are rarely the ones anyone planned. I’ll help you feel at ease, pay attention to the details, and leave plenty of room for life to happen.</p>
-        <p>Based in Brooklyn, New York. Always happy to travel for a good story. Available for weddings, portraits, and creative commissions near and far.</p>
+
+      <section class="capability-container capability-introduction" aria-labelledby="about-purpose-title">
+        <div class="capability-section-index">OUR PURPOSE <span>—</span> 01</div>
+        <div>
+          <p class="eyebrow">Clear, considered visual communication</p>
+          <h2 id="about-purpose-title">Make the work visible.<br><em>Keep the story human.</em></h2>
+        </div>
+        <div class="capability-body">
+          <p>We work across corporate assignments, events and organisational storytelling. Each project is shaped around the people involved, the setting and what the images or film need to do.</p>
+          <p>From a key gathering to ongoing programme activity, we aim to create useful, thoughtful visual records that feel true to the work and clear to the audience.</p>
+        </div>
       </section>
-      <section class="studio-info section-pad"><div><p class="eyebrow">THE STUDIO</p><h2>Brooklyn, NY.<br><em>Everywhere, really.</em></h2></div><div><p class="body-large">A small, independent photography studio working throughout New York City, the Hudson Valley, and wherever your people are gathering.</p><p class="studio-location">Brooklyn, New York<br>By appointment · Available worldwide</p><div class="social-links"><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="mailto:hello@yourstudio.com">Email the studio ↗</a></div></div></section>
-      <section class="page-cta"><p class="eyebrow">YOUR STORY, YOUR WAY</p><h2>Shall we make <em>something lasting?</em></h2><a class="button button-light" href="booking.html">Tell me what you’re dreaming up <span aria-hidden="true">↗</span></a></section>
+
+      <section class="capability-context" aria-labelledby="about-context-title">
+        <div class="capability-container">
+          <div class="capability-section-heading">
+            <div><p class="eyebrow">A brief, understood in context</p><h2 id="about-context-title">Made for the people<br>who need to <em>see it.</em></h2></div>
+            <p>Good visual work starts with understanding where it will be used and what it needs to communicate.</p>
+          </div>
+          <div class="capability-context-grid">
+            <article><span>01</span><h3>Audience</h3><p>Who needs to understand, connect with or remember the work?</p></article>
+            <article><span>02</span><h3>Setting</h3><p>What is happening, who is involved and how should coverage fit the environment?</p></article>
+            <article><span>03</span><h3>Intended use</h3><p>Where will the final photographs or film be shared, and what deliverables are useful?</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="capability-container capability-crosslinks" aria-label="Explore more">
+        <a href="services.html"><span>02 — WHAT WE DO</span><strong>Explore our services</strong><span aria-hidden="true">↗</span></a>
+        <a href="approach.html"><span>03 — HOW WE WORK</span><strong>Our approach &amp; workflow</strong><span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="home-cta">
+        <p class="home-eyebrow">HAVE A PROJECT IN MIND?</p>
+        <h2>Let’s talk about <em>what matters.</em></h2>
+        <p>Share the people, purpose and setting. We’ll shape a considered next step together.</p>
+        <a class="home-button home-button-primary" href="booking.html">Start a conversation <span aria-hidden="true">↗</span></a>
+      </section>
     </main>
-    <footer class="site-footer"><a class="wordmark footer-wordmark" href="index.html">your<span>studio</span><i>.</i></a><p>Photographs with a point of view.<br>Made with love in New York & everywhere.</p><div class="footer-links"><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="account.html">Client portal</a><a href="contact.html">Contact</a><span>© YOUR STUDIO 2026</span></div></footer>
+    <footer class="home-footer">
+      <div class="home-footer-top">
+        <div class="home-footer-brand"><a class="home-brand" href="index.html"><span class="home-brand-name">UNDERSCORE</span><span class="home-brand-subtitle">CREATIVE LTD</span></a><p>Visual stories for organizations, brands and people.</p></div>
+        <nav class="home-footer-nav" aria-label="Footer navigation"><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="approach.html">Our Approach</a><a href="contact.html">Contact</a></nav>
+        <div class="home-footer-contact"><a href="mailto:Underscorephotos@gmail.com" data-contact-email>Underscorephotos@gmail.com</a><a href="tel:+254774512227">+254 774 512 227</a><span>Nairobi, Kenya</span><a id="pic-time-link" href="https://creativeunderscore.pic-time.com/client" target="_blank" rel="noopener noreferrer">Pic-Time client galleries ↗</a></div>
+      </div>
+      <div class="home-footer-bottom"><a href="https://www.underscoremngcreatives.co.ke/" target="_blank" rel="noopener noreferrer">Existing company website <span aria-hidden="true">↗</span></a><span>© <span id="copyright-year">2026</span> UNDERSCORE CREATIVE LTD</span></div>
+    </footer>
   </body>
 </html>
