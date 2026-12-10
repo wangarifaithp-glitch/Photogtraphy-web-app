@@ -397,6 +397,9 @@ dialog::backdrop { background: rgba(48,75,96,.36); backdrop-filter: blur(3px); }
 .review-card:nth-child(even) { padding-left: 35px; border-left: 1px solid var(--line); }
 .review-card blockquote { margin: 17px 0 20px; font: italic 19px/1.65 var(--serif); }
 .review-card > div { display: flex; flex-direction: column; gap: 5px; }
+.review-person { display: flex; align-items: center; gap: 12px; }
+.review-person-image { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; }
+.review-person-details { display: flex; flex-direction: column; gap: 5px; }
 .review-card > div strong { font: 400 17px var(--serif); }
 .review-card > div span { color: var(--muted); font-size: 8px; letter-spacing: .08em; }
 .faq-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 10%; padding-top: 102px; padding-bottom: 107px; }
@@ -546,6 +549,7 @@ dialog::backdrop { background: rgba(48,75,96,.36); backdrop-filter: blur(3px); }
 .home-portfolio-meta a { color: var(--blue-grey); font-size: 15px; }
 .home-portfolio-card h3 { margin: 0 0 8px; color: var(--deep-blue); font: 400 26px/1.25 var(--serif); }
 .home-portfolio-card > p { min-height: 39px; max-width: 350px; margin: 0 0 13px; color: var(--blue-grey); font-size: 10px; line-height: 1.75; }
+.home-pictime-link { margin-top: 29px; }
 .home-sample-disclaimer { margin: 35px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--blue-grey); font-size: 9px; line-height: 1.7; }
 .home-approach { display: grid; grid-template-columns: .65fr 2.35fr; gap: 6%; padding-top: 90px; padding-bottom: 105px; border-top: 1px solid var(--line); }
 .home-approach > .home-section-index { padding-top: 10px; }

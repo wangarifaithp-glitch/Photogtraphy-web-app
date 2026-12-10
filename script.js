@@ -277,12 +277,65 @@ async function loadPublishedTestimonials() {
   const reviews = document.querySelector("#public-review-list");
   const homeReviews = document.querySelector("#home-review-grid");
   if ((!reviews && !homeReviews) || window.location.protocol === "file:") return;
+  const curatedTestimonials = [
+    {
+      id: "testimonial-emmanuel-mwanik",
+      author: "Emmanuel Mwanik",
+      context: "A friend of UNDERSCORE MNG Creatives",
+      quote: "Working with the photographers was an amazing experience. Every moment was captured so beautifully and naturally. The final photos exceeded my expectations and truly told my story. Highly recommended!",
+      rating: 5,
+      image: "/media/emmanuel-mwanik.png"
+    },
+    {
+      id: "testimonial-george-watetu",
+      author: "George Watetu",
+      context: "The Manager, Ridor Plaza",
+      quote: "Professional, creative and very easy to work with. The final images were stunning and delivered right on time.",
+      rating: 5,
+      image: "/media/george-watetu.png"
+    },
+    {
+      id: "testimonial-vee-wanjiru",
+      author: "Vee Wanjiru",
+      context: "The CEO, Vee Consultancy",
+      quote: "You have a true talent for storytelling through photography. Every picture feels alive and full of emotion.",
+      rating: 5,
+      image: "/media/vee-wanjiru.png"
+    },
+    {
+      id: "testimonial-benjamin",
+      author: "Benjamin",
+      context: "The CEO, Mwewe Enterprises",
+      quote: "The attention to detail was incredible. You captured moments we didn't even realize were happening.",
+      rating: 5
+    },
+    {
+      id: "testimonial-gladys-jepps",
+      author: "Gladys Jepps",
+      context: "The Bible Study Director, Quiet Time",
+      quote: "I love how comfortable you made us feel during the shoot. It really shows in the natural and beautiful photos we received.",
+      rating: 5,
+      image: "/media/gladys-jepps.png"
+    },
+    {
+      id: "testimonial-raymond-masobu",
+      author: "Raymond Masobu",
+      context: "The Marketing Manager, Blessed Cosmetics",
+      quote: "Absolutely outstanding work. The quality, creativity and professionalism exceeded all expectations.",
+      rating: 5,
+      image: "/media/raymond-masobu.png"
+    }
+  ];
   try {
     const response = await fetch("/api/public/testimonials", { cache: "no-store" });
     if (!response.ok) throw new Error(`Testimonials could not be loaded (${response.status}).`);
     const responseTestimonials = await response.json();
     if (!Array.isArray(responseTestimonials)) throw new TypeError("The testimonial response is not a list.");
-    const testimonials = responseTestimonials.filter((item) => !String(item.id || "").startsWith("seed-"));
+    const publishedTestimonials = responseTestimonials.filter((item) => !String(item.id || "").startsWith("seed-"));
+    const testimonials = [
+      ...curatedTestimonials,
+      ...publishedTestimonials.filter((item) => !curatedTestimonials.some((curated) => curated.author.toLowerCase() === String(item.author || "").toLowerCase()))
+    ];
     if (reviews) {
       reviews.replaceChildren();
       testimonials.forEach((item) => {
@@ -295,11 +348,30 @@ async function loadPublishedTestimonials() {
         const quote = document.createElement("blockquote");
         quote.textContent = `“${item.quote}”`;
         const details = document.createElement("div");
-        const author = document.createElement("strong");
-        author.textContent = item.author;
-        const context = document.createElement("span");
-        context.textContent = item.context;
-        details.append(author, context);
+        if (item.image) {
+          const person = document.createElement("div");
+          person.className = "review-person";
+          const portrait = document.createElement("img");
+          portrait.className = "review-person-image";
+          portrait.src = item.image;
+          portrait.alt = `Portrait of ${item.author}`;
+          portrait.loading = "lazy";
+          const identity = document.createElement("div");
+          identity.className = "review-person-details";
+          const author = document.createElement("strong");
+          author.textContent = item.author;
+          const context = document.createElement("span");
+          context.textContent = item.context;
+          identity.append(author, context);
+          person.append(portrait, identity);
+          details.append(person);
+        } else {
+          const author = document.createElement("strong");
+          author.textContent = item.author;
+          const context = document.createElement("span");
+          context.textContent = item.context;
+          details.append(author, context);
+        }
         card.append(stars, quote, details);
         reviews.append(card);
       });

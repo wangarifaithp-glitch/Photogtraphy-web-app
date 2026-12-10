@@ -1293,6 +1293,20 @@ function canAccessPrivatePhoto(request, clientId) {
 function serveMedia(request, response, url) {
   if (request.method !== "GET" && request.method !== "HEAD") return sendError(response, 405, "Method not allowed.");
   const fileName = path.basename(decodeURIComponent(url.pathname.slice("/media/".length)));
+  const testimonialPortraits = new Set([
+    "emmanuel-mwanik.png",
+    "george-watetu.png",
+    "vee-wanjiru.png",
+    "gladys-jepps.png",
+    "raymond-masobu.png"
+  ]);
+  if (testimonialPortraits.has(fileName)) {
+    const portraitPath = path.join(ROOT, "media", fileName);
+    if (!fs.existsSync(portraitPath)) return sendError(response, 404, "Portrait file is missing.");
+    response.writeHead(200, { "Content-Type": "image/png", "Content-Length": fs.statSync(portraitPath).size, "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; sandbox" });
+    if (request.method === "HEAD") return response.end();
+    return fs.createReadStream(portraitPath).pipe(response);
+  }
   if (!/^[0-9a-f-]{36}\.(jpg|png|webp)$/.test(fileName)) return sendError(response, 404, "Not found.");
   const storageStatus = imageStorage.getStatus();
   if (!storageStatus.operational) return sendError(response, 503, storageStatus.message);
