@@ -28,11 +28,12 @@ const roles = {
 };
 const publicSettings = {
   brandName: "Your Studio",
-  businessEmail: "hello@yourstudio.com",
-  businessPhone: "",
-  businessLocation: "Brooklyn, New York",
-  instagramUrl: "https://instagram.com/",
-  whatsappUrl: "https://wa.me/",
+  businessEmail: "Underscorephotos@gmail.com",
+  businessPhone: "+254 726 709 449",
+  businessLocation: "Nairobi, Kenya",
+  instagramUrl: "https://www.instagram.com/mng_underscore?evlk=MXYwMmRxd3F2eXB1cw==",
+  facebookUrl: "https://www.facebook.com/manasses.nganga.9",
+  whatsappUrl: "https://wa.me/254726709449",
   announcement: "Now booking a limited number of 2026 celebrations",
   heroHeadline: "A life, beautifully in focus.",
   heroSubheading: "The kind of photographs that feel like you—only somehow, even more so."
@@ -1209,7 +1210,7 @@ async function routeAPI(request, response, url) {
     const updated = { ...currentSettings() };
     for (const key of allowed) if (body[key] !== undefined) updated[key] = text(body[key], key === "heroSubheading" ? 350 : 200);
     for (const key of ["businessEmail"]) if (!validEmail(updated[key])) return sendError(response, 400, "Enter a valid business email.");
-    for (const key of ["instagramUrl", "whatsappUrl"]) {
+    for (const key of ["instagramUrl", "facebookUrl", "whatsappUrl"]) {
       try {
         const link = new URL(updated[key]);
         if (!["https:", "http:"].includes(link.protocol)) throw new Error("Invalid URL protocol.");
@@ -1260,7 +1261,7 @@ function staticFile(request, response, url) {
   const name = path.basename(filePath);
   if (name.startsWith(".") || name === "server.js" || name === "package.json" || name === "package-lock.json" || name === "node_modules") return sendError(response, 404, "Not found.");
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return sendError(response, 404, "Not found.");
-  const contentTypes = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
+  const contentTypes = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
   const extension = path.extname(filePath).toLowerCase();
   const contentType = contentTypes[extension];
   if (!contentType) return sendError(response, 404, "Not found.");

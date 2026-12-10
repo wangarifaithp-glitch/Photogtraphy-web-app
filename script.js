@@ -425,6 +425,13 @@ async function applyPublicSettings() {
     const businessLocation = settings.businessLocation === "Brooklyn, New York"
       ? (window.STUDIO_CONFIG?.businessLocation || settings.businessLocation)
       : settings.businessLocation;
+    const instagramUrl = !settings.instagramUrl || settings.instagramUrl === "https://instagram.com/"
+      ? (window.STUDIO_CONFIG?.instagramUrl || settings.instagramUrl)
+      : settings.instagramUrl;
+    const facebookUrl = settings.facebookUrl || window.STUDIO_CONFIG?.facebookUrl || "";
+    const whatsappUrl = !settings.whatsappUrl || settings.whatsappUrl === "https://wa.me/"
+      ? (window.STUDIO_CONFIG?.whatsappUrl || settings.whatsappUrl)
+      : settings.whatsappUrl;
     document.querySelectorAll(".wordmark").forEach((wordmark) => { wordmark.textContent = brandName; });
     const announcementText = settings.announcement === "Now booking a limited number of 2026 celebrations"
       ? window.STUDIO_CONFIG?.announcement
@@ -436,12 +443,30 @@ async function applyPublicSettings() {
     if (headline) headline.textContent = settings.heroHeadline;
     const subheading = document.querySelector(".hero-copy");
     if (subheading) subheading.textContent = settings.heroSubheading;
-    document.querySelectorAll('a[href^="mailto:"]:not([data-contact-email])').forEach((link) => {
-      link.href = `mailto:${businessEmail}`;
-      if (link.textContent.includes("@")) link.textContent = businessEmail;
+    const emailComposeUrl = new URL("https://mail.google.com/mail/");
+    emailComposeUrl.searchParams.set("view", "cm");
+    emailComposeUrl.searchParams.set("fs", "1");
+    emailComposeUrl.searchParams.set("to", businessEmail);
+    document.querySelectorAll('a[href^="mailto:"], a[data-contact-email]').forEach((link) => {
+      link.href = emailComposeUrl.toString();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      if (link.textContent.includes("@")) {
+        const textNode = [...link.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.includes("@"));
+        if (textNode) textNode.textContent = textNode.textContent.replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/, businessEmail);
+      }
+      if (!link.querySelector(".email-link-icon")) {
+        const icon = document.createElement("img");
+        icon.className = "email-link-icon";
+        icon.src = "assets/gmail-icon.png";
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
+        link.prepend(icon);
+      }
     });
-    document.querySelectorAll('a[href^="https://instagram.com/"]').forEach((link) => { link.href = settings.instagramUrl; });
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => { link.href = settings.whatsappUrl; });
+    document.querySelectorAll('a[data-social="instagram"]').forEach((link) => { link.href = instagramUrl; });
+    document.querySelectorAll('a[data-social="facebook"]').forEach((link) => { link.href = facebookUrl; });
+    document.querySelectorAll('a[data-social="whatsapp"]').forEach((link) => { link.href = whatsappUrl; });
     document.querySelectorAll(".inquiry-aside span:first-child").forEach((location) => { location.textContent = `Based in ${businessLocation}`; });
     document.querySelectorAll(".contact-fact").forEach((fact) => {
       if (fact.querySelector("span")?.textContent === "LOCATION") {
@@ -456,6 +481,10 @@ async function applyPublicSettings() {
       phone.href = `tel:${businessPhone.replace(/[^\d+]/g, "")}`;
       phone.textContent = businessPhone;
     }
+    document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+      link.href = `tel:${businessPhone.replace(/[^\d+]/g, "")}`;
+      if (link.textContent.includes("+254")) link.textContent = businessPhone;
+    });
     const mapLink = document.querySelector('a[href*="maps.google.com"]');
     if (mapLink) mapLink.href = `https://maps.google.com/?q=${encodeURIComponent(businessLocation)}`;
     document.title = document.title.replace(/Your Photography Studio|Your Studio|UNDERSCORE CREATIVE LTD/g, brandName);
