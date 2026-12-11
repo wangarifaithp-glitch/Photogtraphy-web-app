@@ -13,6 +13,7 @@ const ROOT = __dirname;
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, "data"));
 const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 const DB_PATH = path.join(DATA_DIR, "studio.sqlite");
+const STUDIO_INQUIRY_EMAIL = "Underscorephotos@gmail.com";
 const HOST = process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 const PORT = Number(process.env.PORT || 3000);
 const SESSION_SECRET = process.env.SESSION_SECRET || "";
@@ -500,13 +501,30 @@ async function handlePublicInquiry(request, response) {
   const email = text(body.email, 254).toLowerCase();
   const phone = text(body.phone, 40);
   const message = text(body.message, 5000);
+  const otherCategoryDescription = text(body.otherCategoryDescription, 1000);
   const kind = body.type === "contact" ? "contact" : "booking";
   if (!name || !validEmail(email) || !message) return sendError(response, 400, "Provide your name, a valid email address, and a message.");
   if (kind === "contact") {
     const clientId = upsertClient(name, email, phone);
-    const subject = text(body.subject, 140) || text(body.session, 140) || "General inquiry";
-    db.prepare("INSERT INTO messages (id, client_id, subject, message, created_at) VALUES (?, ?, ?, ?, ?)").run(uuid(), clientId, subject, message, nowISO());
-    return sendJSON(response, 201, { received: true, confirmationEmailSent: false });
+    const service = text(body.session, 140) || "General inquiry";
+    const subject = text(body.subject, 140) || service;
+    const fullMessage = otherCategoryDescription
+      ? `${message}\n\nOther category description: ${otherCategoryDescription}`
+      : message;
+    db.prepare("INSERT INTO messages (id, client_id, subject, message, created_at) VALUES (?, ?, ?, ?, ?)").run(uuid(), clientId, subject, fullMessage, nowISO());
+    let studioEmailSent = false;
+    let studioEmailFailed = false;
+    try {
+      studioEmailSent = await emailIntegration.sendEmail({
+        to: STUDIO_INQUIRY_EMAIL,
+        subject: `New website enquiry: ${subject}`,
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nService: ${service}\nPreferred date: ${text(body.date, 10) || "Not specified"}\n\n${fullMessage}`
+      });
+    } catch (error) {
+      studioEmailFailed = true;
+      console.error("Studio enquiry email notification failed:", error.message);
+    }
+    return sendJSON(response, 201, { received: true, confirmationEmailSent: false, studioEmailSent, studioEmailFailed });
   }
   const service = text(body.session, 140);
   const preferredDate = text(body.date, 10);

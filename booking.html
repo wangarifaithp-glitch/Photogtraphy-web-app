@@ -87,13 +87,16 @@
                 <option>Professional Portraits</option>
                 <option>Organizational Storytelling</option>
                 <option>Film &amp; Video</option>
-                <option>Other</option>
+                <option value="Other category">Other category</option>
               </select>
             </label>
             <label for="booking-date">Preferred date
               <input name="date" type="date" id="booking-date" required>
             </label>
           </div>
+          <label class="other-category-description" data-other-category-field hidden for="booking-other-category">Describe the service you want
+            <input id="booking-other-category" name="otherCategoryDescription" placeholder="Tell us what kind of photography or film you need">
+          </label>
           <div class="form-row">
             <label for="enquiry-location">Event or shoot location
               <input id="enquiry-location" name="location" autocomplete="street-address" placeholder="City, venue or location" required>

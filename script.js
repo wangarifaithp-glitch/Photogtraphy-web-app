@@ -518,6 +518,63 @@ function showToast(message) {
   window.clearTimeout(toastTimeout);
   toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), 4500);
 }
+
+document.querySelectorAll('select[name="session"]').forEach((select) => {
+  const field = select.closest("form")?.querySelector("[data-other-category-field]");
+  if (!field) return;
+  const input = field.querySelector("input, textarea");
+  const updateOtherCategory = () => {
+    const isOther = select.value === "Other" || select.value === "Other category";
+    field.hidden = !isOther;
+    if (input) input.required = isOther;
+  };
+  select.addEventListener("change", updateOtherCategory);
+  select.closest("form")?.addEventListener("reset", () => window.requestAnimationFrame(updateOtherCategory));
+  updateOtherCategory();
+});
+
+function showInquiryDeliveryLinks(form, inquiry) {
+  form.querySelector(".inquiry-delivery-actions")?.remove();
+  const actions = document.createElement("div");
+  actions.className = "inquiry-delivery-actions";
+  actions.setAttribute("aria-label", "Send your enquiry directly");
+
+  const settingsEmail = "Underscorephotos@gmail.com";
+  const subject = encodeURIComponent(`New enquiry: ${inquiry.session || inquiry.subject || "Project enquiry"}`);
+  const details = [
+    `Name: ${inquiry.name}`,
+    `Email: ${inquiry.email}`,
+    `Phone: ${inquiry.phone || "Not provided"}`,
+    `Service: ${inquiry.session || "Not specified"}`,
+    inquiry.session === "Other category" ? `Other service: ${inquiry.otherCategoryDescription}` : "",
+    `Preferred date: ${inquiry.date || "Not specified"}`,
+    `Message: ${inquiry.message}`
+  ].filter(Boolean).join("\n");
+  const emailLink = document.createElement("a");
+  const emailComposeUrl = new URL("https://mail.google.com/mail/");
+  emailComposeUrl.searchParams.set("view", "cm");
+  emailComposeUrl.searchParams.set("fs", "1");
+  emailComposeUrl.searchParams.set("to", settingsEmail);
+  emailComposeUrl.searchParams.set("su", decodeURIComponent(subject));
+  emailComposeUrl.searchParams.set("body", details);
+  emailLink.href = emailComposeUrl.toString();
+  emailLink.target = "_blank";
+  emailLink.rel = "noopener noreferrer";
+  emailLink.textContent = "Email this enquiry";
+
+  const configuredWhatsAppLink = document.querySelector('a[data-social="whatsapp"]');
+  const whatsappUrl = configuredWhatsAppLink?.href || window.STUDIO_CONFIG?.whatsappUrl || "https://wa.me/254726709449";
+  const whatsappLink = document.createElement("a");
+  const separator = whatsappUrl.includes("?") ? "&" : "?";
+  whatsappLink.href = `${whatsappUrl}${separator}text=${encodeURIComponent(`Hello UNDERSCORE CREATIVE LTD,\n\n${details}`)}`;
+  whatsappLink.target = "_blank";
+  whatsappLink.rel = "noopener noreferrer";
+  whatsappLink.textContent = "Send via WhatsApp";
+
+  actions.append(emailLink, whatsappLink);
+  form.querySelector(".form-status")?.after(actions);
+}
+
 async function submitInquiry(form, event) {
   event.preventDefault();
   if (!form.reportValidity()) return;
@@ -538,17 +595,17 @@ async function submitInquiry(form, event) {
   const additionalRequirements = String(formData.get("additionalRequirements") || "").trim();
   const preferredContact = String(formData.get("preferredContact") || "").trim();
   const projectDescription = String(formData.get("message") || "").trim();
-  const message = projectEnquiry
-    ? [
-      projectDescription,
-      `Organization or company: ${organization || "Not provided"}`,
-      `Service required: ${session}`,
-      `Preferred date: ${date}`,
-      `Event or shoot location: ${location}`,
-      `Additional requirements: ${additionalRequirements || "None provided"}`,
-      `Preferred contact method: ${preferredContact}`
-    ].join("\n\n")
-    : projectDescription;
+  const otherCategoryDescription = String(formData.get("otherCategoryDescription") || "").trim();
+  const message = [
+    projectDescription,
+    session === "Other category" ? `Other service description: ${otherCategoryDescription}` : "",
+    projectEnquiry ? `Organization or company: ${organization || "Not provided"}` : "",
+    projectEnquiry ? `Service required: ${session}` : "",
+    projectEnquiry ? `Preferred date: ${date}` : "",
+    projectEnquiry ? `Event or shoot location: ${location}` : "",
+    projectEnquiry ? `Additional requirements: ${additionalRequirements || "None provided"}` : "",
+    projectEnquiry ? `Preferred contact method: ${preferredContact}` : ""
+  ].filter(Boolean).join("\n\n");
   const inquiry = {
     type: form.dataset.inquiryType || (form.id === "contact-form" ? "contact" : "booking"),
     name,
@@ -562,6 +619,7 @@ async function submitInquiry(form, event) {
     location,
     additionalRequirements,
     preferredContact,
+    otherCategoryDescription,
     message,
     createdAt: new Date().toISOString()
   };
@@ -588,14 +646,13 @@ async function submitInquiry(form, event) {
     }
     if (result.received !== true) throw new TypeError("The request service did not confirm receipt of the enquiry.");
     form.reset();
+    showInquiryDeliveryLinks(form, inquiry);
     const confirmed = result.confirmationEmailSent === true;
     const confirmationMessage = projectEnquiry
       ? "Enquiry received. This is a request for availability and a quotation, not a confirmed booking. The studio will follow up using your preferred contact method."
       : confirmed
         ? "Your request is in, and a confirmation email is on its way."
-        : result.confirmationEmailFailed === true
-          ? "Your request has reached the studio, but we couldn’t send the confirmation email. Please contact the studio if you need a receipt."
-          : "Your request has reached the studio. Email confirmation is not configured for this endpoint yet.";
+        : "Your enquiry has been received. Use Email or WhatsApp below to send it directly to UNDERSCORE CREATIVE LTD.";
     if (status) {
       status.textContent = confirmationMessage;
       status.classList.add("is-success");
