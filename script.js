@@ -151,6 +151,15 @@ const suppliedPersonalPhotos = [
   { url: "/assets/personal-07.png", alt: "Two colleagues posing outdoors in branded shirts", title: "People at work" },
   { url: "/assets/personal-08.png", alt: "Man posing outdoors overlooking a landscape", title: "A portrait in the landscape" }
 ].map((photo) => ({ ...photo, category: "personal" }));
+const suppliedCorporatePhotos = [
+  { url: "/assets/corporate-01.png", alt: "Corporate photography", title: "Corporate photograph 1" },
+  { url: "/assets/corporate-02.png", alt: "Corporate photography", title: "Corporate photograph 2" },
+  { url: "/assets/corporate-03.png", alt: "Corporate photography", title: "Corporate photograph 3" },
+  { url: "/assets/corporate-04.png", alt: "Corporate photography", title: "Corporate photograph 4" },
+  { url: "/assets/corporate-05.png", alt: "Corporate photography", title: "Corporate photograph 5" },
+  { url: "/assets/corporate-06.png", alt: "Corporate photography", title: "Corporate photograph 6" },
+  { url: "/assets/corporate-07.png", alt: "Corporate photography", title: "Corporate photograph 7" }
+].map((photo) => ({ ...photo, category: "corporate" }));
 const suppliedGraduationPhotos = [
   { url: "/assets/graduation-01.png", alt: "Graduate smiling in her graduation gown", title: "The graduate" },
   { url: "/assets/graduation-02.png", alt: "Graduates celebrating together as caps are thrown", title: "Celebrating the milestone" },
@@ -266,7 +275,7 @@ async function loadManagedPhotos() {
     console.error("Could not load studio gallery photographs.", error);
     managedPhotosAvailable = false;
   }
-  const photos = [...suppliedWeddingPhotos, ...suppliedPersonalPhotos, ...suppliedGraduationPhotos, ...managedPhotos];
+  const photos = [...suppliedWeddingPhotos, ...suppliedPersonalPhotos, ...suppliedCorporatePhotos, ...suppliedGraduationPhotos, ...managedPhotos];
   updatePortfolioCategoryCards(photos);
   if (portfolioLandingStatus) portfolioLandingStatus.textContent = "";
   if (activePortfolioCategory && portfolioGrid) {
@@ -322,7 +331,7 @@ if (bookingService) {
 async function loadPublishedTestimonials() {
   const reviews = document.querySelector("#public-review-list");
   const homeReviews = document.querySelector("#home-review-grid");
-  if ((!reviews && !homeReviews) || window.location.protocol === "file:") return;
+  if (!reviews && !homeReviews) return;
   const curatedTestimonials = [
     {
       id: "testimonial-emmanuel-mwanik",
@@ -372,16 +381,7 @@ async function loadPublishedTestimonials() {
       image: "/media/raymond-masobu.png"
     }
   ];
-  try {
-    const response = await fetch("/api/public/testimonials", { cache: "no-store" });
-    if (!response.ok) throw new Error(`Testimonials could not be loaded (${response.status}).`);
-    const responseTestimonials = await response.json();
-    if (!Array.isArray(responseTestimonials)) throw new TypeError("The testimonial response is not a list.");
-    const publishedTestimonials = responseTestimonials.filter((item) => !String(item.id || "").startsWith("seed-"));
-    const testimonials = [
-      ...curatedTestimonials,
-      ...publishedTestimonials.filter((item) => !curatedTestimonials.some((curated) => curated.author.toLowerCase() === String(item.author || "").toLowerCase()))
-    ];
+  function renderTestimonials(testimonials) {
     if (reviews) {
       reviews.replaceChildren();
       testimonials.forEach((item) => {
@@ -421,6 +421,12 @@ async function loadPublishedTestimonials() {
         card.append(stars, quote, details);
         reviews.append(card);
       });
+      if (!testimonials.length) {
+        const empty = document.createElement("p");
+        empty.className = "body-large";
+        empty.textContent = "We’re gathering a few kind words. Check back soon.";
+        reviews.append(empty);
+      }
     }
     if (homeReviews) {
       homeReviews.replaceChildren();
@@ -436,19 +442,27 @@ async function loadPublishedTestimonials() {
         card.append(stars, quote, cite);
         homeReviews.append(card);
       });
+      if (!testimonials.length) {
+        const empty = document.createElement("p");
+        empty.className = "body-large";
+        empty.textContent = "We’re gathering a few kind words. Check back soon.";
+        homeReviews.append(empty);
+      }
     }
-    if (!testimonials.length && reviews) {
-      const empty = document.createElement("p");
-      empty.className = "body-large";
-      empty.textContent = "We’re gathering a few kind words. Check back soon.";
-      reviews.append(empty);
-    }
-    if (!testimonials.length && homeReviews) {
-      const empty = document.createElement("p");
-      empty.className = "body-large";
-      empty.textContent = "We’re gathering a few kind words. Check back soon.";
-      homeReviews.append(empty);
-    }
+  }
+  renderTestimonials(curatedTestimonials);
+  if (window.location.protocol === "file:") return;
+  try {
+    const response = await fetch("/api/public/testimonials", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Testimonials could not be loaded (${response.status}).`);
+    const responseTestimonials = await response.json();
+    if (!Array.isArray(responseTestimonials)) throw new TypeError("The testimonial response is not a list.");
+    const publishedTestimonials = responseTestimonials.filter((item) => !String(item.id || "").startsWith("seed-"));
+    const testimonials = [
+      ...curatedTestimonials,
+      ...publishedTestimonials.filter((item) => !curatedTestimonials.some((curated) => curated.author.toLowerCase() === String(item.author || "").toLowerCase()))
+    ];
+    renderTestimonials(testimonials);
   } catch (error) {
     console.error("Could not load published testimonials.", error);
   }
