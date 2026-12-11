@@ -124,6 +124,33 @@ const portfolioCategories = [
   { slug: "graduation", title: "Graduation", description: "Warm portraits to celebrate the work, the people and what comes next." },
   { slug: "personal", title: "Personal Photography", description: "Relaxed, thoughtful portraits that feel like the person in front of the lens." }
 ];
+const suppliedWeddingPhotos = [
+  { url: "/assets/wedding-01.jpg", alt: "Bride in her wedding dress outdoors", title: "The bride" },
+  { url: "/assets/wedding-02.jpg", alt: "Bride and groom signing their wedding papers", title: "Signing the wedding papers" },
+  { url: "/assets/wedding-03.jpg", alt: "Floral welcome mirror at the wedding venue", title: "Wedding welcome mirror" },
+  { url: "/assets/wedding-04.jpg", alt: "Bride having her makeup done before the ceremony", title: "Getting ready" },
+  { url: "/assets/wedding-05.jpg", alt: "Bridesmaids gathered in matching robes", title: "The bridesmaids" },
+  { url: "/assets/wedding-06.jpg", alt: "Bride smiling during wedding preparations", title: "A quiet moment before the ceremony" },
+  { url: "/assets/wedding-07.jpg", alt: "Newlyweds cutting their wedding cake", title: "Cutting the wedding cake" },
+  { url: "/assets/wedding-08.jpg", alt: "Wedding cake decorated with flowers", title: "The wedding cake" },
+  { url: "/assets/wedding-09.jpg", alt: "The couple holding hands, showing their wedding rings", title: "A detail from the day" },
+  { url: "/assets/wedding-10.jpg", alt: "Decorated wedding reception table", title: "The reception" },
+  { url: "/assets/wedding-11.jpg", alt: "Newlyweds celebrating with their wedding party", title: "Celebrating together" },
+  { url: "/assets/wedding-12.jpg", alt: "Groom and friends in suits outdoors", title: "The groom and friends" },
+  { url: "/assets/wedding-13.jpg", alt: "Bride in a robe before getting dressed", title: "Before the ceremony" },
+  { url: "/assets/wedding-14.jpg", alt: "Bride and groom signing their wedding papers", title: "A moment at the signing table" },
+  { url: "/assets/wedding-15.jpg", alt: "Bride in a red gown by a window", title: "A portrait of the bride" }
+].map((photo) => ({ ...photo, category: "weddings" }));
+const suppliedPersonalPhotos = [
+  { url: "/assets/personal-01.png", alt: "Woman smiling in a denim jacket and floral dress", title: "A joyful portrait" },
+  { url: "/assets/personal-02.png", alt: "Woman smiling with her hands under her chin outdoors", title: "A playful portrait" },
+  { url: "/assets/personal-03.png", alt: "Couple sharing a quiet moment at sunset", title: "Together at sunset" },
+  { url: "/assets/personal-04.png", alt: "Two women posing for a portrait outdoors", title: "Portraits together" },
+  { url: "/assets/personal-05.png", alt: "Friends getting ready to cycle together in the forest", title: "A day out together" },
+  { url: "/assets/personal-06.png", alt: "Friends playing bubble soccer outdoors", title: "A playful afternoon" },
+  { url: "/assets/personal-07.png", alt: "Two colleagues posing outdoors in branded shirts", title: "People at work" },
+  { url: "/assets/personal-08.png", alt: "Man posing outdoors overlooking a landscape", title: "A portrait in the landscape" }
+].map((photo) => ({ ...photo, category: "personal" }));
 const suppliedGraduationPhotos = [
   { url: "/assets/graduation-01.png", alt: "Graduate smiling in her graduation gown", title: "The graduate" },
   { url: "/assets/graduation-02.png", alt: "Graduates celebrating together as caps are thrown", title: "Celebrating the milestone" },
@@ -178,7 +205,7 @@ function updatePortfolioCategoryCards(photos) {
     }
     const cover = categoryCard.querySelector("[data-cover-image]");
     const placeholderBadge = categoryCard.querySelector("[data-cover-badge]");
-    if (categoryPhotos.length && cover) {
+    if (categoryPhotos.length && cover && !cover.hasAttribute("data-static-cover")) {
       cover.src = categoryPhotos[0].url;
       cover.alt = categoryPhotos[0].alt || `${category.title} cover photograph`;
       if (placeholderBadge) placeholderBadge.hidden = true;
@@ -228,31 +255,34 @@ function makeManagedPhotoCard(photo, category, index, total) {
 async function loadManagedPhotos() {
   const homeGrid = document.querySelector("#work .gallery-grid");
   if ((!portfolioGrid && !homeGrid) || window.location.protocol === "file:") return;
+  let managedPhotos = [];
+  let managedPhotosAvailable = true;
   try {
     const response = await fetch("/api/public/photos", { cache: "no-store" });
     if (!response.ok) throw new Error(`Portfolio photographs could not be loaded (${response.status}).`);
-    const managedPhotos = await response.json();
+    managedPhotos = await response.json();
     if (!Array.isArray(managedPhotos)) throw new TypeError("The photograph response is not a list.");
-    const photos = [...suppliedGraduationPhotos, ...managedPhotos];
-    updatePortfolioCategoryCards(photos);
-    if (portfolioLandingStatus) portfolioLandingStatus.textContent = "";
-    if (activePortfolioCategory && portfolioGrid) {
-      const categoryPhotos = portfolioPhotosFor(photos, activePortfolioCategory);
-      categoryPhotos.forEach((photo, index) => portfolioGrid.append(makeManagedPhotoCard(photo, activePortfolioCategory, index, categoryPhotos.length)));
-      if (portfolioStatus) portfolioStatus.textContent = `${categoryPhotos.length} published photograph${categoryPhotos.length === 1 ? "" : "s"}.`;
-      if (portfolioEmptyState) portfolioEmptyState.hidden = categoryPhotos.length > 0;
-    }
-    if (homeGrid) photos.filter((photo) => photo.featured).forEach((photo) => {
-      const photoCategory = portfolioCategories.find((category) => category.slug === categoryKey(photo.category));
-      if (photoCategory) homeGrid.prepend(makeManagedPhotoCard(photo, photoCategory, 0, 1));
-    });
   } catch (error) {
     console.error("Could not load studio gallery photographs.", error);
-    document.querySelectorAll("[data-photo-count]").forEach((count) => { count.textContent = "Photograph count unavailable"; });
-    if (portfolioStatus) portfolioStatus.textContent = "Gallery photographs could not be loaded. Please try again later.";
-    if (portfolioLandingStatus) portfolioLandingStatus.textContent = "Published gallery counts could not be loaded. Please try again later.";
-    if (portfolioEmptyState) portfolioEmptyState.hidden = true;
+    managedPhotosAvailable = false;
   }
+  const photos = [...suppliedWeddingPhotos, ...suppliedPersonalPhotos, ...suppliedGraduationPhotos, ...managedPhotos];
+  updatePortfolioCategoryCards(photos);
+  if (portfolioLandingStatus) portfolioLandingStatus.textContent = "";
+  if (activePortfolioCategory && portfolioGrid) {
+    const categoryPhotos = portfolioPhotosFor(photos, activePortfolioCategory);
+    categoryPhotos.forEach((photo, index) => portfolioGrid.append(makeManagedPhotoCard(photo, activePortfolioCategory, index, categoryPhotos.length)));
+    if (portfolioStatus) {
+      portfolioStatus.textContent = managedPhotosAvailable
+        ? `${categoryPhotos.length} photograph${categoryPhotos.length === 1 ? "" : "s"}.`
+        : `Showing ${categoryPhotos.length} selected photographs. Published gallery photos are unavailable.`;
+    }
+    if (portfolioEmptyState) portfolioEmptyState.hidden = categoryPhotos.length > 0;
+  }
+  if (homeGrid) managedPhotos.filter((photo) => photo.featured).forEach((photo) => {
+    const photoCategory = portfolioCategories.find((category) => category.slug === categoryKey(photo.category));
+    if (photoCategory) homeGrid.prepend(makeManagedPhotoCard(photo, photoCategory, 0, 1));
+  });
 }
 loadManagedPhotos();
 

@@ -1279,7 +1279,7 @@ function staticFile(request, response, url) {
   const name = path.basename(filePath);
   if (name.startsWith(".") || name === "server.js" || name === "package.json" || name === "package-lock.json" || name === "node_modules") return sendError(response, 404, "Not found.");
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return sendError(response, 404, "Not found.");
-  const contentTypes = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
+  const contentTypes = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon" };
   const extension = path.extname(filePath).toLowerCase();
   const contentType = contentTypes[extension];
   if (!contentType) return sendError(response, 404, "Not found.");

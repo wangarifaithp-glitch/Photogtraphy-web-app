@@ -559,6 +559,8 @@ dialog::backdrop { background: rgba(48,75,96,.36); backdrop-filter: blur(3px); }
 .home-portfolio-card { min-width: 0; }
 .home-portfolio-image { position: relative; display: block; overflow: hidden; aspect-ratio: 1.18 / 1; background: var(--powder-blue); }
 .home-portfolio-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.65,.25,1); }
+.home-portfolio-card[data-category="weddings"] .home-portfolio-image img { object-position: center 10%; }
+.home-portfolio-card[data-category="personal"] .home-portfolio-image img { object-position: center top; }
 .home-portfolio-image:hover img { transform: scale(1.035); }
 .home-portfolio-meta { display: flex; justify-content: space-between; align-items: center; margin: 17px 0 8px; color: var(--blue-grey); font-size: 7px; letter-spacing: .12em; }
 .home-portfolio-meta a { color: var(--blue-grey); font-size: 15px; }
@@ -735,6 +737,8 @@ dialog::backdrop { background: rgba(48,75,96,.36); backdrop-filter: blur(3px); }
 .portfolio-category-card { min-width: 0; background: var(--white); }
 .portfolio-category-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 1.18 / 1; background: var(--powder-blue); }
 .portfolio-category-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.65,.25,1); }
+.portfolio-category-card[data-category-card="weddings"] .portfolio-category-cover img { object-position: center 10%; }
+.portfolio-category-card[data-category-card="personal"] .portfolio-category-cover img { object-position: center top; }
 .portfolio-category-cover:hover img { transform: scale(1.035); }
 .portfolio-sample-badge { position: absolute; top: 13px; left: 13px; padding: 7px 9px; background: rgba(255,255,255,.95); color: var(--deep-blue); font-size: 7px; font-weight: 650; letter-spacing: .1em; }
 .portfolio-cover-index { position: absolute; right: 12px; bottom: 10px; color: var(--white); font: 400 20px var(--serif); text-shadow: 0 1px 5px rgba(0,0,0,.4); }
@@ -759,9 +763,11 @@ dialog::backdrop { background: rgba(48,75,96,.36); backdrop-filter: blur(3px); }
 #portfolio-gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 13px; max-width: 1500px; margin: 0 auto; }
 #portfolio-gallery-grid .gallery-photo-card { height: auto; aspect-ratio: 1 / 1; }
 #portfolio-gallery-grid .gallery-photo-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#portfolio-gallery-grid .gallery-photo-card:first-child > img { object-position: center 10%; }
 #portfolio-gallery-grid .gallery-photo-card > img[hidden] { display: none; }
 .gallery-photo-card .card-overlay { padding: 16px; }
 .gallery-photo-card .card-title { font-size: 21px; }
+.portfolio-grid .gallery-photo-card .card-open { display: none; }
 .photo-unavailable-label { display: none; }
 .gallery-photo-card.photo-unavailable .photo-unavailable-label { position: absolute; inset: 0; display: grid; place-items: center; padding: 15px; background: var(--very-light-blue); color: var(--blue-grey); font-size: 10px; text-align: center; }
 .portfolio-gallery-empty { max-width: 570px; margin: 44px auto 0; padding: 30px; border: 1px solid var(--line); color: var(--blue-grey); text-align: center; }
