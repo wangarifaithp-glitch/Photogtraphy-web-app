@@ -124,6 +124,21 @@ const portfolioCategories = [
   { slug: "graduation", title: "Graduation", description: "Warm portraits to celebrate the work, the people and what comes next." },
   { slug: "personal", title: "Personal Photography", description: "Relaxed, thoughtful portraits that feel like the person in front of the lens." }
 ];
+const suppliedGraduationPhotos = [
+  { url: "/assets/graduation-01.png", alt: "Graduate smiling in her graduation gown", title: "The graduate" },
+  { url: "/assets/graduation-02.png", alt: "Graduates celebrating together as caps are thrown", title: "Celebrating the milestone" },
+  { url: "/assets/graduation-03.png", alt: "Graduate posing at a graduation event", title: "Graduation portrait" },
+  { url: "/assets/graduation-04.png", alt: "Graduates gathered for a memorable moment", title: "Class celebration" },
+  { url: "/assets/graduation-05.png", alt: "Graduate in academic dress", title: "Graduation day" },
+  { url: "/assets/graduation-06.png", alt: "Graduation portrait with a joyful smile", title: "A proud moment" },
+  { url: "/assets/graduation-07.png", alt: "Graduate celebrating with family and friends", title: "Together at the finish" },
+  { url: "/assets/graduation-08.png", alt: "Graduate posing with graduation details", title: "The next chapter" },
+  { url: "/assets/graduation-09.png", alt: "Graduate in a formal graduation portrait", title: "A moment of achievement" },
+  { url: "/assets/graduation-10.png", alt: "Group of graduates celebrating", title: "Friends and classmates" },
+  { url: "/assets/graduation-11.png", alt: "Graduate smiling after the ceremony", title: "The achievement" },
+  { url: "/assets/graduation-12.png", alt: "Graduation celebration photograph", title: "After the ceremony" },
+  { url: "/assets/graduation-13.png", alt: "Graduate posing for a graduation portrait", title: "Proudly graduated" }
+].map((photo) => ({ ...photo, category: "graduation" }));
 const portfolioLanding = document.querySelector("[data-portfolio-landing]");
 const portfolioGalleryView = document.querySelector("[data-portfolio-gallery]");
 const portfolioGrid = document.querySelector("#portfolio-gallery-grid");
@@ -216,8 +231,9 @@ async function loadManagedPhotos() {
   try {
     const response = await fetch("/api/public/photos", { cache: "no-store" });
     if (!response.ok) throw new Error(`Portfolio photographs could not be loaded (${response.status}).`);
-    const photos = await response.json();
-    if (!Array.isArray(photos)) throw new TypeError("The photograph response is not a list.");
+    const managedPhotos = await response.json();
+    if (!Array.isArray(managedPhotos)) throw new TypeError("The photograph response is not a list.");
+    const photos = [...suppliedGraduationPhotos, ...managedPhotos];
     updatePortfolioCategoryCards(photos);
     if (portfolioLandingStatus) portfolioLandingStatus.textContent = "";
     if (activePortfolioCategory && portfolioGrid) {
