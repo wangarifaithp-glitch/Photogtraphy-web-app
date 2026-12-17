@@ -5,6 +5,17 @@ const copyrightYear = document.querySelector("#copyright-year");
 
 if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
 
+const homeHeroSlides = [...document.querySelectorAll(".home-hero-slideshow img")];
+if (homeHeroSlides.length > 1) {
+  let activeHeroSlide = homeHeroSlides.findIndex((slide) => slide.classList.contains("is-active"));
+  if (activeHeroSlide < 0) activeHeroSlide = 0;
+  window.setInterval(() => {
+    homeHeroSlides[activeHeroSlide].classList.remove("is-active");
+    activeHeroSlide = (activeHeroSlide + 1) % homeHeroSlides.length;
+    homeHeroSlides[activeHeroSlide].classList.add("is-active");
+  }, 1000);
+}
+
 if (picTimeLinks.length && window.STUDIO_CONFIG?.picTimeGalleryUrl) {
   try {
     const galleryUrl = new URL(window.STUDIO_CONFIG.picTimeGalleryUrl);
@@ -401,6 +412,11 @@ async function loadPublishedTestimonials() {
           portrait.src = item.image;
           portrait.alt = `Portrait of ${item.author}`;
           portrait.loading = "lazy";
+          const portraitLink = document.createElement("a");
+          portraitLink.className = "review-person-link";
+          portraitLink.href = "portfolio.html?category=personal";
+          portraitLink.setAttribute("aria-label", "View personal photography");
+          portraitLink.append(portrait);
           const identity = document.createElement("div");
           identity.className = "review-person-details";
           const author = document.createElement("strong");
@@ -408,7 +424,7 @@ async function loadPublishedTestimonials() {
           const context = document.createElement("span");
           context.textContent = item.context;
           identity.append(author, context);
-          person.append(portrait, identity);
+          person.append(portraitLink, identity);
           details.append(person);
         } else {
           const author = document.createElement("strong");

@@ -45,11 +45,8 @@
       <section class="home-hero" aria-labelledby="home-hero-title">
         <div class="home-hero-brand">
           <h1 id="home-hero-title">UNDERSCORE CREATIVE LTD</h1>
-          <p>Visual stories that <em>move people.</em></p>
         </div>
         <div class="home-hero-copy">
-          <p class="home-eyebrow"><span aria-hidden="true"></span> Photography · Film · Visual storytelling</p>
-          <p class="home-hero-lede">Visual stories for organizations, brands and people. We make thoughtful photography and film that helps you share what matters.</p>
           <div class="home-hero-actions">
             <a class="home-button home-button-primary" href="#portfolio">Explore the portfolio</a>
             <a class="home-button home-button-secondary home-hero-client-galleries" href="https://creativeunderscore.pic-time.com/client" target="_blank" rel="noopener noreferrer">Client galleries</a>
@@ -57,12 +54,11 @@
           </div>
           <p class="home-hero-location"><span aria-hidden="true">—</span> Nairobi, Kenya · Available for projects near and far</p>
         </div>
-        <figure class="home-hero-photo">
-          <img src="assets/hero-right-camera.png" alt="Camera with a zoom lens against a dark background" fetchpriority="high">
-        </figure>
-        <figure class="home-hero-middle-photo">
-          <img src="assets/hero-middle-camera.png" alt="Photographer framing a night scene through a camera">
-        </figure>
+        <a class="home-hero-photo home-hero-slideshow" href="#portfolio" aria-label="Explore the portfolio">
+          <img class="is-active" src="assets/hero-camera-dark.png" alt="" fetchpriority="high">
+          <img src="assets/hero-middle-camera.png" alt="" loading="eager" decoding="async">
+          <img src="assets/hero-right-camera.png" alt="" loading="eager" decoding="async">
+        </a>
       </section>
 
       <section class="home-intro home-container" id="about" aria-labelledby="home-intro-title">
@@ -89,28 +85,36 @@
           </div>
           <div class="home-service-grid">
             <article class="home-service-card">
-              <img class="home-service-image" src="assets/service-corporate-event.png" alt="Conference hall arranged for a corporate event" loading="lazy" decoding="async">
+              <a class="home-service-image-link" href="portfolio.html?category=corporate" aria-label="View corporate photography">
+                <img class="home-service-image" src="assets/service-corporate-event.png" alt="Conference hall arranged for a corporate event" loading="lazy" decoding="async">
+              </a>
               <span class="home-service-number">01</span>
               <h3>Corporate &amp; Event Photography</h3>
               <p>Confident coverage of conferences, launches, gatherings and the people who make them happen.</p>
               <a class="home-text-link" href="portfolio.html?category=corporate">Explore corporate work</a>
             </article>
             <article class="home-service-card">
-              <img class="home-service-image" src="assets/service-people-portraits.png" alt="Two people smiling during an outdoor portrait session" loading="lazy" decoding="async">
+              <a class="home-service-image-link" href="portfolio.html?category=personal" aria-label="View people and portraits">
+                <img class="home-service-image" src="assets/service-people-portraits.png" alt="Two people smiling during an outdoor portrait session" loading="lazy" decoding="async">
+              </a>
               <span class="home-service-number">02</span>
               <h3>People &amp; Portraits</h3>
               <p>Natural, considered portraits for teams, professionals, graduates and personal milestones.</p>
               <a class="home-text-link" href="portfolio.html?category=personal">Explore portraits</a>
             </article>
             <article class="home-service-card">
-              <img class="home-service-image" src="assets/service-organizational-storytelling.png" alt="A group celebrating together at sunset" loading="lazy" decoding="async">
+              <a class="home-service-image-link" href="portfolio.html?category=corporate" aria-label="View organizational storytelling">
+                <img class="home-service-image" src="assets/service-organizational-storytelling.png" alt="A group celebrating together at sunset" loading="lazy" decoding="async">
+              </a>
               <span class="home-service-number">03</span>
               <h3>Organizational Storytelling</h3>
               <p>Real moments, everyday impact and the details that help people understand your work.</p>
               <a class="home-text-link" href="portfolio.html?category=corporate">Explore event stories</a>
             </article>
             <article class="home-service-card">
-              <img class="home-service-image" src="assets/service-film-video.png" alt="Film reels, a clapperboard and camera equipment" loading="lazy" decoding="async">
+              <a class="home-service-image-link" href="services.html" aria-label="View film and video services">
+                <img class="home-service-image" src="assets/service-film-video.png" alt="Film reels, a clapperboard and camera equipment" loading="lazy" decoding="async">
+              </a>
               <span class="home-service-number">04</span>
               <h3>Film &amp; Video</h3>
               <p>Purposeful short-form films that bring a campaign, event or organizational story to life.</p>
