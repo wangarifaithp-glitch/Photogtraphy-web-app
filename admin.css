@@ -350,3 +350,117 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Distance-friendly administration text. */
+body { font-size: 16px; }
+.eyebrow,
+.sidebar-label,
+.topbar-crumb,
+.topbar-user,
+.signout-button,
+.login-intro,
+.login-card label,
+.settings-form label,
+.upload-panel > label,
+.upload-options label,
+.field-label,
+.back-to-site,
+.login-security,
+.admin-nav-item,
+.sidebar-bottom > a,
+.sidebar-bottom > p,
+.user-details small,
+.form-message { font-size: 14px; }
+.login-card input,
+.settings-form input,
+.settings-form textarea,
+.upload-panel input:not([type=file]),
+.upload-panel select,
+.upload-options input,
+.upload-options select,
+.field-label input,
+.album-form input:not([type=checkbox]),
+.album-form select,
+.toolbar input,
+.toolbar select,
+.admin-service-card input,
+.admin-service-card textarea,
+.admin-service-card select,
+.record-dialog input,
+.record-dialog textarea,
+.record-dialog select { min-height: 48px; font-size: 15px; }
+.admin-button,
+.admin-nav-item,
+.topbar-crumb,
+.sidebar-bottom > a,
+.signout-button { font-size: 14px; }
+.user-details strong { max-width: 260px; font-size: 13px; }
+.page-heading p,
+.compact-heading p,
+.stat-card span,
+.stat-card strong,
+.panel p,
+.data-panel,
+.record-dialog,
+.integration-card,
+.settings-form,
+.toolbar { font-size: 14px; }
+.admin-nav-item { min-height: 48px; }
+
+@media (max-width: 760px) {
+  .admin-nav-item,
+  .login-card label,
+  .settings-form label,
+  .field-label,
+  .admin-button,
+  .signout-button { font-size: 14px; }
+  .login-card input,
+  .settings-form input,
+  .settings-form textarea,
+  .field-label input,
+  .toolbar input,
+  .toolbar select,
+  .admin-service-card input,
+  .admin-service-card textarea,
+  .record-dialog input,
+  .record-dialog textarea,
+  .record-dialog select { min-height: 48px; font-size: 16px; }
+  .topbar-crumb { font-size: 12px; }
+}
+
+
+/* Bold administration text for distance readability. */
+body,
+.eyebrow,
+.sidebar-label,
+.topbar-crumb,
+.topbar-user,
+.signout-button,
+.login-intro,
+.login-card label,
+.settings-form label,
+.upload-panel > label,
+.upload-options label,
+.field-label,
+.back-to-site,
+.login-security,
+.admin-nav-item,
+.sidebar-bottom > a,
+.sidebar-bottom > p,
+.user-details strong,
+.user-details small,
+.form-message,
+.login-card input,
+.settings-form input,
+.settings-form textarea,
+.admin-button,
+.page-heading p,
+.compact-heading p,
+.stat-card span,
+.stat-card strong,
+.panel p,
+.data-panel,
+.record-dialog,
+.integration-card,
+.settings-form,
+.toolbar { font-weight: 700; }

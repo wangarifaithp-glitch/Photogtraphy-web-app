@@ -70,6 +70,107 @@
   .client-section-heading h3 { font-size: 24px; }
   .account-footer { flex-wrap: wrap; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .client-gallery-photos img { transition: none; }
 }
+
+.account-body { background: #003F3F; color: #F5F0E6; }
+.account-main,
+.account-intro,
+.account-intro h1,
+.account-intro h1 em,
+.account-intro > p:last-child,
+.account-auth-tabs,
+.account-auth-tabs button,
+.client-dashboard,
+.client-dashboard h2,
+.client-dashboard h2 em,
+.account-message { color: #F5F0E6; }
+.account-panel,
+.account-panel h2,
+.account-panel h2 em,
+.account-form-intro,
+.client-form label,
+.client-form input,
+.client-profile,
+.client-profile h3,
+.client-profile p,
+.client-booking-card,
+.client-booking-card h4,
+.client-booking-meta,
+.client-booking-requirements,
+.client-gallery-card,
+.client-gallery-card h4,
+.client-gallery-card > p,
+.account-empty { background: #FFFFFF; color: #304B60; }
+
+.account-intro h1 em,
+.client-dashboard h2 em,
+.account-main h1 em,
+.account-main h2 em,
+.account-main h3 em { color: #F5F0E6; }
+.account-panel h2 em,
+.client-profile h3 em,
+.client-section-heading h3 em,
+.client-booking-card h4 em,
+.client-gallery-card h4 em { color: #304B60; }
+
+/* Distance-friendly account and portal text. */
+.account-wordmark { font-size: 15px; }
+.account-header nav,
+.account-footer,
+.account-footer > a:last-child,
+.account-intro > p:last-child,
+.account-auth-tabs button,
+.account-form-intro,
+.client-form label,
+.client-form input,
+.account-message,
+.client-booking-meta,
+.client-booking-requirements,
+.client-status,
+.client-gallery-card > p,
+.account-empty { font-size: 14px; }
+.client-form .button,
+.account-panel h2,
+.client-section-heading h3,
+.client-booking-card h4,
+.client-gallery-card h4 { font-size: 16px; }
+.account-panel h2 { font-size: 32px; }
+.client-form input { min-height: 50px; }
+.client-form .button { min-height: 50px; }
+
+@media (max-width: 640px) {
+  .account-header nav,
+  .account-auth-tabs button { font-size: 13px; }
+  .account-intro > p:last-child,
+  .account-form-intro,
+  .client-form label,
+  .client-form input,
+  .client-booking-meta,
+  .client-booking-requirements,
+  .client-gallery-card > p { font-size: 15px; }
+}
+
+/* Bold account and portal text for distance readability. */
+.account-wordmark,
+.account-header nav,
+.account-footer,
+.account-intro > p:last-child,
+.account-auth-tabs button,
+.account-panel h2,
+.account-form-intro,
+.client-form label,
+.client-form input,
+.client-form .button,
+.account-message,
+.client-dashboard-head h2,
+.client-section-heading h3,
+.client-booking-card h4,
+.client-gallery-card h4,
+.client-booking-meta,
+.client-booking-requirements,
+.client-status,
+.client-gallery-card > p,
+.account-empty { font-weight: 700; }

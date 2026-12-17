@@ -222,15 +222,15 @@ function updatePortfolioCategoryCards(photos) {
   });
 }
 function makeManagedPhotoCard(photo, category, index, total) {
-  const card = document.createElement("button");
+  const card = document.createElement("a");
   card.className = "gallery-card gallery-photo-card";
-  card.type = "button";
+  card.href = `portfolio.html?category=${encodeURIComponent(category.slug)}`;
   const title = String(photo.title || photo.alt || `${category.title} photograph ${index + 1}`);
   const alt = String(photo.alt || `${category.title} photograph ${index + 1}`);
   card.dataset.category = category.slug;
   card.dataset.full = photo.url;
   card.dataset.title = title;
-  card.setAttribute("aria-label", `View ${title}, image ${index + 1} of ${total} in ${category.title}`);
+  card.setAttribute("aria-label", `Open ${category.title} gallery: ${title}`);
   const image = document.createElement("img");
   image.src = photo.url;
   image.alt = alt;
@@ -257,8 +257,7 @@ function makeManagedPhotoCard(photo, category, index, total) {
   unavailable.hidden = true;
   overlay.append(categoryLabel, cardTitle, open);
   card.append(image, unavailable, overlay);
-  bindGalleryCard(card);
-  galleryCards.push(card);
+  card.classList.add("category-clickable");
   return card;
 }
 async function loadManagedPhotos() {
